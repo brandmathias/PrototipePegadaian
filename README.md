@@ -1,26 +1,42 @@
 <p align="center">
-  <img src="public/brand/ruang-agunan-icon.png" alt="Logo Ruang Agunan" width="92" />
+  <img src="public/brand/ruang-agunan-icon.png" alt="Logo Ruang Agunan" width="112" />
 </p>
 
 <h1 align="center">Ruang Agunan</h1>
 
-<p align="center"><strong>Prototype Sistem Informasi Pengelolaan Aset Agunan, Harga Tetap, dan Lelang Tertutup</strong></p>
-<p align="center">Tugas akhir Program Studi Teknik Informatika — Universitas Sam Ratulangi</p>
+<p align="center"><strong>Sistem Informasi Pengelolaan Aset Agunan dan Penjualan Digital</strong></p>
+
+<p align="center"><em>Prototype aplikasi web yang menghubungkan pengelolaan aset, penjualan Harga Tetap, dan Lelang Tertutup berbasis Vickrey Auction dalam satu alur transaksi lintas unit.</em></p>
+
+<p align="center">Tugas Akhir · Teknik Informatika · Universitas Sam Ratulangi</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-15.5.15-000000?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 15.5.15" />
-  <img src="https://img.shields.io/badge/React-19.2.5-149ECA?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React 19.2.5" />
-  <img src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9.3" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4.19-38B2AC?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 3.4.19" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Next.js-15.5.15-000000?style=plastic&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 15.5.15" />
+  <img src="https://img.shields.io/badge/React-19.2.5-149ECA?style=plastic&amp;logo=react&amp;logoColor=white" alt="React 19.2.5" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=plastic&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9.3" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4.19-38B2AC?style=plastic&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 3.4.19" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=plastic&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Drizzle%20ORM-0.45.2-C5F74F?style=plastic&amp;logo=drizzle&amp;logoColor=111827" alt="Drizzle ORM 0.45.2" />
+  <img src="https://img.shields.io/badge/Node.js-22-5FA04E?style=plastic&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22" />
+  <img src="https://img.shields.io/badge/Better%20Auth-1.6.7-111827?style=plastic&amp;logo=betterauth&amp;logoColor=white" alt="Better Auth 1.6.7" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=plastic&amp;logo=docker&amp;logoColor=white" alt="Docker" />
 </p>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/Drizzle%20ORM-0.45.2-C5F74F?style=for-the-badge&amp;logo=drizzle&amp;logoColor=111827" alt="Drizzle ORM 0.45.2" />
-  <img src="https://img.shields.io/badge/Node.js-22-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22" />
-  <img src="https://img.shields.io/badge/Better%20Auth-1.6.7-111827?style=for-the-badge&amp;logo=betterauth&amp;logoColor=white" alt="Better Auth 1.6.7" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+  <strong>Next.js & React</strong> untuk antarmuka dan layanan aplikasi · <strong>PostgreSQL & Drizzle</strong> untuk data relasional · <strong>Better Auth</strong> untuk autentikasi
 </p>
-<p align="center"><a href="#arsitektur">Lihat Tech Stack lengkap dan arsitektur proyek</a></p>
+
+<p align="center">
+  <a href="#gambaran-sistem">📖 Ringkasan</a> ·
+  <a href="#fitur-terbaru">✨ Fitur</a> ·
+  <a href="#antarmuka-publik">🖥️ Antarmuka</a> ·
+  <a href="#arsitektur">🧩 Tech Stack</a> ·
+  <a href="#dokumentasi-sistem">📐 Desain Sistem</a> ·
+  <a href="#performance-testing">📊 Pengujian</a> ·
+  <a href="#disclaimer">⚠️ Disclaimer</a>
+</p>
+
+---
 
 Ruang Agunan merupakan aplikasi web untuk mencatat aset agunan, memasarkan barang melalui Harga Tetap atau Lelang Tertutup berbasis Vickrey Auction, menangani pembayaran dan serah-terima, serta memantau operasional lintas unit.
 
@@ -42,23 +58,23 @@ Dokumentasi ini disesuaikan dengan implementasi pada repository, termasuk pembay
 10. [Pelanggaran dan pembatasan akun](#pembatasan-akun)
 11. [Arsip implementasi Harga Tetap lama](#arsip-lama)
 12. [Tech Stack, arsitektur, dan struktur proyek](#arsitektur)
-13. [Menjalankan proyek dan konfigurasi](#menjalankan-proyek)
-14. [Verifikasi dan pengoperasian](#verifikasi-operasional)
-15. [Dokumentasi pendukung dan batasan](#dokumentasi-pendukung)
+13. [Dokumentasi analisis dan desain sistem](#dokumentasi-sistem)
+14. [Performance Testing](#performance-testing)
+15. [Cakupan dokumentasi dan disclaimer](#disclaimer)
 
 <a id="gambaran-sistem"></a>
 ## 1. Gambaran sistem dan peran
 
 Sistem menghubungkan kegiatan operasional unit dengan pengalaman pembeli. Barang dicatat bersama identitas nasabah, kode SBG, spesifikasi, media, serta jatuh tempo. Setelah memenuhi ketentuan pemasaran, Admin Unit menerbitkan sesi penjualan. Buyer bertransaksi melalui katalog, sementara Superadmin memantau hasil lintas unit.
 
-| Peran | Tanggung jawab | Halaman utama |
-| --- | --- | --- |
-| Guest / Publik | Menelusuri katalog, membaca detail barang dan bantuan, mendaftar atau masuk. | `/katalog`, `/katalog/[id]`, `/bantuan`, `/login`, `/register` |
-| Buyer | Menyimpan wishlist, membeli Harga Tetap, mengikuti lelang, membayar, mengonfirmasi transaksi selesai, serta membaca notifikasi dan riwayat pelanggaran. | `/dashboard`, `/wishlist`, `/transaksi`, `/riwayat-bid`, `/pelanggaran`, `/notifikasi`, `/profil` |
-| Admin Unit | Mengelola barang dan pemasaran unit sendiri, memproses pembayaran lelang, mengunggah bukti serah-terima, serta membaca laporan dan riwayat. | `/admin`, `/admin/barang`, `/admin/pemasaran`, `/admin/transaksi`, `/admin/blacklist` |
-| Superadmin | Mengelola unit, rekening, Admin Unit dan akun Superadmin; memantau transaksi, barang, laporan, serta pelanggaran lintas unit. | `/superadmin`, `/superadmin/manajemen-unit`, `/superadmin/manajemen-superadmin`, `/superadmin/monitoring-unit`, `/superadmin/blacklist` |
+| Peran | Tanggung jawab |
+| --- | --- |
+| Guest / Publik | Menelusuri katalog, membaca detail barang dan bantuan, mendaftar atau masuk. |
+| Buyer | Menyimpan wishlist, membeli Harga Tetap, mengikuti lelang, membayar, mengonfirmasi transaksi selesai, serta membaca notifikasi dan riwayat pelanggaran. |
+| Admin Unit | Mengelola barang dan pemasaran unit sendiri, memproses pembayaran lelang, mengunggah bukti serah-terima, serta membaca laporan dan riwayat. |
+| Superadmin | Mengelola unit, rekening, Admin Unit dan akun Superadmin; memantau transaksi, barang, laporan, serta pelanggaran lintas unit. |
 
-Akses `/` mengarahkan pengunjung ke katalog atau halaman sesuai sesi dan perannya. Pendaftaran publik membuat akun buyer; akun pengelola ditangani melalui area administrasi.
+Pendaftaran publik ditujukan bagi buyer. Akun pengelola mengikuti pembagian peran dan kewenangan masing-masing.
 
 <a id="fitur-terbaru"></a>
 ## 2. Fitur dan aturan bisnis terbaru
@@ -70,7 +86,7 @@ Akses `/` mengarahkan pengunjung ke katalog atau halaman sesuai sesi dan peranny
 | Harga Tetap | Checkout melalui Midtrans Snap; reservasi pembayaran 15 menit; satu invoice Harga Tetap aktif per buyer dan perlindungan barang dari klaim bersamaan. |
 | Lelang Tertutup | Penawaran privat selama sesi aktif, pembatasan mengikuti sesi lain saat masih memiliki penawaran aktif, penentuan pemenang dan harga bayar setelah deadline. |
 | Pembayaran lelang | Unggah bukti transfer untuk diverifikasi/ditolak Admin Unit, atau konfirmasi pembayaran langsung oleh Admin Unit. |
-| Penyelesaian | Pembayaran lunas dilanjutkan bukti serah-terima dari Admin Unit dan konfirmasi selesai oleh buyer; tersedia penyelesaian otomatis setelah tenggang 3 hari dari unggah bukti melalui cron. |
+| Penyelesaian | Pembayaran lunas dilanjutkan bukti serah-terima dari Admin Unit dan konfirmasi selesai oleh buyer; tersedia penyelesaian otomatis setelah tenggang 3 hari dari unggah bukti melalui proses otomatis. |
 | Notifikasi | Pusat notifikasi sesuai peran, penanda belum dibaca, tandai semua dibaca, dan Web Push setelah pengguna memberi izin perangkat. |
 | Laporan | Ringkasan nilai dan volume transaksi, tren Harga Tetap dan Lelang Tertutup, filter periode, serta monitoring unit. |
 | Pelanggaran | Riwayat gagal bayar lelang lintas unit, eskalasi pembatasan akun, dan informasi masa pembatasan. |
@@ -91,7 +107,7 @@ Superadmin menyiapkan unit, rekening, dan akun pengelola
       └─ Lelang Tertutup → bid → deadline → hasil → pembayaran pemenang
   → Admin Unit mengunggah bukti serah-terima setelah pembayaran sah
   → Buyer mengonfirmasi transaksi selesai
-      └─ Cron dapat menyelesaikan otomatis setelah tenggang 3 hari
+      └─ Sistem dapat menyelesaikan otomatis setelah tenggang 3 hari
   → Nota, riwayat, notifikasi, dan monitoring mencerminkan progres transaksi
 ```
 
@@ -318,7 +334,7 @@ Harga Tetap menjual barang pada nominal yang ditentukan Admin Unit. Buyer membua
 3. Sistem membuat reservasi 15 menit; buyer memilih metode pembayaran.
 4. Server menyinkronkan hasil Midtrans menjadi menunggu, lunas, atau gagal.
 5. Setelah lunas, Admin Unit mengunggah bukti serah-terima.
-6. Buyer mengonfirmasi selesai, atau cron menyelesaikan setelah tenggang yang berlaku.
+6. Buyer mengonfirmasi selesai, atau sistem menyelesaikan secara otomatis setelah tenggang yang berlaku.
 
 Reservasi barang mencegah pembelian bersamaan oleh buyer lain. Pembatasan invoice aktif juga mencegah buyer membuka pembayaran Harga Tetap lain selama tagihan sebelumnya masih aktif.
 
@@ -440,7 +456,7 @@ Lelang Tertutup menerima nominal penawaran yang tidak ditampilkan kepada peserta
 | Satu penawaran valid | Penawar tersebut menang dengan harga bayar sebesar harga dasar. |
 | Tanpa penawaran | Sesi gagal tanpa pemenang dan tanpa harga akhir. |
 
-Hasil diproses melalui settlement setelah tenggat, sehingga tersedianya hasil bergantung pada proses server/cron. Pembayaran pemenang menggunakan alur bukti transfer atau bayar langsung yang ditangani Admin Unit; integrasi Midtrans Harga Tetap tidak menggantikan alur ini.
+Hasil diproses melalui settlement setelah tenggat, sehingga tersedianya hasil bergantung pada proses pemrosesan otomatis. Pembayaran pemenang menggunakan alur bukti transfer atau bayar langsung yang ditangani Admin Unit; integrasi Midtrans Harga Tetap tidak menggantikan alur ini.
 
 ### 9.1 Skenario utama dengan beberapa penawaran valid
 
@@ -589,7 +605,6 @@ Gagal bayar pemenang lelang ditangani melalui pencatatan pelanggaran dan pembata
 
 Eskalasi dihitung dari kejadian yang memenuhi ketentuan dan urutan masa pembatasan; angka riwayat kejadian tidak selalu sama dengan level pembatasan. Kebijakan level 1 dan 2 tidak memblokir penyelesaian kewajiban transaksi yang sudah ada. Pada level 3, penangguhan login turut membatasi akses akun.
 
-Untuk demonstrasi lokal, `BLACKLIST_DURATION_UNIT=hours` mengganti satuan durasi menjadi jam dengan angka yang sama. Nilai standar `days` memakai hari.
 
 
 ### Pembatasan akun Level 1
@@ -695,7 +710,6 @@ Tabel berikut merangkum teknologi antarmuka, layanan server, dan penyimpanan dat
 | Autentikasi | Better Auth dan @better-auth/drizzle-adapter `^1.6.7` | Autentikasi dan sesi dengan penyimpanan melalui adapter Drizzle. |
 | PDF dan tangkapan elemen | jsPDF `^4.2.1`, html2canvas `^1.4.1` | Mendukung pembuatan dokumen PDF dan pengubahan elemen tampilan menjadi gambar. |
 | Pencetakan | Browser print | Mencetak halaman nota transaksi. |
-| Environment skrip | dotenv `^17.4.2` | Memuat konfigurasi environment untuk skrip yang memerlukannya. |
 
 ### 12.2 Tooling pengembangan dan pengujian
 
@@ -710,186 +724,193 @@ Tabel berikut merangkum teknologi antarmuka, layanan server, dan penyimpanan dat
 | Lingkungan DOM | jsdom `^26.1.0` | Menyediakan lingkungan DOM untuk pengujian di Node.js. |
 | Analisis kode | ESLint `^9.25.1`, eslint-config-next `^15.3.1` | Dependency analisis statis dan aturan Next.js dalam proyek. |
 | Definisi tipe | @types/node, @types/react, @types/react-dom, @types/pg | Definisi TypeScript untuk runtime dan pustaka terkait. |
-| Instalasi dependency | npm dan package-lock.json | Instalasi dependency konsisten melalui `npm ci`. |
+| Pengelolaan dependency | npm dan package-lock.json | Menjaga konsistensi versi dependency proyek. |
 
-### 12.3 Pengemasan dan operasional
+### 12.3 Arsitektur aplikasi
 
-| Komponen | Teknologi / mekanisme | Kegunaan |
-| --- | --- | --- |
-| Container | Docker multi-stage | Memisahkan tahap dependency, build, dan runtime. |
-| Output server | Next.js standalone | Mengemas server beserta dependency runtime untuk container. |
-| Konfigurasi deployment | Docker dan environment Dokploy | Pengoperasian container mengikuti Dockerfile, konfigurasi domain, dan environment deployment. |
-| Penyimpanan media | Filesystem melalui `UPLOADS_DIR` dan volume persisten | Menyimpan media barang, bukti pembayaran, dan bukti serah-terima lintas redeploy. |
-| Proses terjadwal | Scheduler Node.js dan endpoint cron aplikasi | Menjalankan settlement lelang dan pemrosesan transaksi berkala. |
-| Format waktu | Intl.DateTimeFormat dengan `Asia/Jakarta` | Menampilkan tanggal dan waktu aplikasi dalam WIB. |
+| Lapisan | Tanggung jawab |
+| --- | --- |
+| Presentasi | Halaman dan komponen sesuai peran untuk katalog, administrasi, transaksi, dan monitoring. |
+| Layanan aplikasi | Menjalankan aturan inventaris, pemasaran, hasil lelang, pembayaran, dan penyelesaian transaksi. |
+| Akses data | Mengelola query dan relasi data melalui Drizzle ORM serta PostgreSQL. |
+| Identitas dan akses | Menyediakan sesi pengguna serta pembatasan kewenangan menurut peran dan unit. |
+
+Pemisahan lapisan membantu menjaga konsistensi aturan bisnis antara antarmuka buyer, operasional Admin Unit, dan monitoring Superadmin. Rincian konfigurasi lingkungan dan prosedur operasional tidak dicantumkan dalam dokumentasi publik ini.
 
 ### 12.4 Struktur proyek
 
 ```text
-app/                         Halaman, layout, route handler, dan API
-components/                  Komponen UI dan workspace sesuai peran
-lib/auth/                    Session, role guard, dan pemeriksaan akses
-lib/services/                Logika bisnis dan integrasi data
-lib/db/schema/               Skema PostgreSQL melalui Drizzle
-lib/payments/                Kontrak dan integrasi pembayaran Midtrans
-lib/blacklist/               Kebijakan, eskalasi, dan riwayat pelanggaran
-lib/transactions/            Ketentuan finalisasi serah-terima
-public/                      Brand, aset statis, dan service worker push
-drizzle/                     Berkas migrasi database
-scripts/                     Migrasi, perbaikan data, startup, dan cron
+app/                         Halaman dan layanan aplikasi
+components/                  Komponen antarmuka yang digunakan kembali
+lib/                         Aturan bisnis, kontrak data, dan akses data
+public/                      Identitas visual dan aset statis
 tests/                       Pengujian otomatis
-docs/Antarmuka Sistem/       68 screenshot antarmuka dan proses bisnis
-docs/diagrams/               Diagram sistem dan sumber diagram
-docs/superpowers/            Dokumen desain dan rencana implementasi
-docs/runbooks/               Panduan operasional khusus
-docs/uat/                    Dokumen User Acceptance Testing
+docs/                        Dokumentasi analisis, desain, dan evaluasi
 ```
 
-<a id="menjalankan-proyek"></a>
-## 13. Menjalankan proyek dan konfigurasi
+<a id="dokumentasi-sistem"></a>
+## 13. Dokumentasi analisis dan desain sistem
 
-### 13.1 Persiapan lokal
+Dokumentasi disusun dari dasar penelitian dan kebutuhan pengguna, dilanjutkan pemodelan perilaku, interaksi antarkomponen, serta rancangan data. Urutan ini menghubungkan kebutuhan bisnis dengan implementasi yang ditampilkan pada galeri antarmuka.
 
-Siapkan Node.js 22 agar konsisten dengan Dockerfile, npm, serta PostgreSQL yang dapat diakses. Buat database kosong untuk pengembangan sebelum menerapkan skema.
-
-```bash
-npm ci
-```
-
-Salin [`.env.example`](.env.example) menjadi `.env.local`. Pada PowerShell:
-
-```powershell
-Copy-Item .env.example .env.local
-```
-
-Pada shell Unix:
-
-```bash
-cp .env.example .env.local
-```
-
-Isi konfigurasi berikut sesuai lingkungan. Jangan memasukkan kredensial sebenarnya ke Git.
-
-| Variabel | Kegunaan |
+| Artefak | Pertanyaan yang dijawab |
 | --- | --- |
-| `DATABASE_URL` | Koneksi PostgreSQL untuk database aplikasi. |
-| `BETTER_AUTH_SECRET` | Secret autentikasi; ganti contoh dengan secret acak minimal 32 karakter. |
-| `BETTER_AUTH_URL` | URL dasar autentikasi, misalnya `http://localhost:3000`. |
-| `NEXT_PUBLIC_APP_URL` | URL publik aplikasi; samakan dengan domain yang digunakan. |
-| `CRON_SECRET` | Bearer secret untuk endpoint pemrosesan otomatis. |
-| `MIDTRANS_SERVER_KEY` | Server Key Midtrans; hanya untuk lingkungan server. |
-| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | Client Key publik untuk antarmuka Snap. |
-| `MIDTRANS_IS_PRODUCTION` | `false` untuk Sandbox; sesuaikan dengan key server yang digunakan. |
-| `NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION` | Mode Snap pada browser; samakan dengan mode server. |
-| `VAPID_SUBJECT` | Identitas kontak pengirim push, misalnya `mailto:admin@example.com`. |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Public key VAPID untuk langganan browser. |
-| `VAPID_PRIVATE_KEY` | Private key VAPID di server. |
-| `UPLOADS_DIR` | Lokasi penyimpanan unggahan; kosong secara lokal memakai `public/uploads`. |
-| `BLACKLIST_DURATION_UNIT` | `days` untuk standar, `hours` untuk simulasi singkat. |
+| Kerangka Berpikir | Bagaimana tahapan penelitian dan pengembangan disusun? |
+| Use Case | Siapa yang menggunakan sistem dan layanan apa yang tersedia? |
+| Activity Diagram | Bagaimana aktivitas dan keputusan dalam suatu proses berlangsung? |
+| Sequence Diagram | Bagaimana komponen saling berinteraksi untuk menyelesaikan skenario? |
+| Flowchart | Bagaimana percabangan proses bisnis utama dirangkum? |
+| Database | Bagaimana entitas dan relasi data dimodelkan? |
 
-### 13.2 Database dan aplikasi
+Setiap kelompok menyediakan pratinjau dan daftar berkas. Klik tautan untuk membaca diagram pada ukuran aslinya; versi PDF tersedia pada artefak yang memilikinya.
 
-Untuk database pengembangan baru, terapkan skema lalu jalankan aplikasi:
+### 13.1 Kerangka Berpikir
 
-```bash
-npm run db:push
-npm run dev
-```
+Menjelaskan urutan penelitian dari pengumpulan data, pengembangan sistem, hingga penyusunan laporan.
 
-Buka [http://localhost:3000](http://localhost:3000). Data unit, akun pengelola, barang, dan transaksi memerlukan penyiapan terpisah; `db:push` menerapkan skema dan tidak otomatis menyediakan seluruh data demonstrasi. Repository menyediakan skrip skenario khusus, tetapi skrip tersebut perlu ditinjau sesuai tujuan karena dapat mengubah data.
+![Kerangka Berpikir](docs/Kerangka%20Berpikir/Kerangka%20Berpikir.png)
 
-Untuk database yang sudah memiliki data, tinjau migrasi di [`drizzle/`](drizzle/) dan skrip dalam [`scripts/`](scripts/) sebelum menerapkannya. Contoh perintah migrasi fitur yang tersedia:
+<details>
+<summary>Lihat seluruh berkas Kerangka Berpikir</summary>
 
-```bash
-npm run db:migrate:handover-proof
-npm run db:migrate:handover-auto-completion
-npm run db:migrate:fixed-price-claim-lock
-npm run db:migrate:fixed-price-buyer-invoice-lock
-npm run db:migrate:midtrans-fixed-price
-npm run db:migrate:web-push-notifications
-```
+- [Kerangka Berpikir (PNG)](docs/Kerangka%20Berpikir/Kerangka%20Berpikir.png)
 
-Jalankan sesuai kondisi skema tujuan; daftar ini bukan pengganti pemeriksaan urutan seluruh migrasi database lama. Cadangkan data sebelum perubahan skema atau perbaikan data pada lingkungan yang sudah digunakan.
+</details>
 
-### 13.3 Midtrans Snap Sandbox
+### 13.2 Use Case
 
-Isi Server Key dan Client Key Sandbox pada environment, dengan kedua penanda production bernilai `false`. Pada Midtrans MAP, arahkan Notification URL ke:
+Memetakan aktor dan layanan sistem sehingga cakupan kebutuhan setiap peran dapat ditinjau sebelum membaca alur implementasi.
 
-```text
-https://<domain-aplikasi>/api/payments/midtrans/notification
-```
+![Use Case](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
 
-Endpoint harus dapat dijangkau Midtrans untuk menerima pembaruan server. Pengujian dari localhost memerlukan URL publik yang sesuai untuk webhook. Gunakan transaksi Sandbox untuk demonstrasi; perubahan ke production memerlukan key dan konfigurasi domain production yang konsisten.
+<details>
+<summary>Lihat seluruh berkas Use Case</summary>
 
-### 13.4 Web Push
+- [Use Case Ruang Agunan (PDF)](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.pdf)
+- [Use Case Ruang Agunan (PNG)](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
 
-Buat pasangan VAPID:
+</details>
 
-```bash
-npx web-push generate-vapid-keys --json
-```
+### 13.3 Activity Diagram
 
-Simpan `publicKey` dan `privateKey` pada variabel VAPID yang sesuai, lalu isi `VAPID_SUBJECT` secara terpisah. Setelah skema notifikasi tersedia dan aplikasi berjalan melalui konteks browser yang mendukung notifikasi, pengguna menekan **Aktifkan notifikasi perangkat** di pusat notifikasi dan menyetujui izin browser. Web Push tidak menambahkan kemampuan offline pada aplikasi.
+Menggambarkan aktivitas, pembagian tanggung jawab, keputusan, dan jalur alternatif dalam proses aplikasi.
 
-<a id="verifikasi-operasional"></a>
-## 14. Verifikasi dan pengoperasian
+![Activity Diagram](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
 
-### 14.1 Pengujian dan build
+<details>
+<summary>Lihat seluruh berkas Activity Diagram</summary>
 
-```bash
-npm test
-npx tsc --noEmit --pretty false
-npm run build
-npm run start
-```
+- [Activity Diagram Lengkap Ruang Agunan (PDF)](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.pdf)
+- [Activity Diagram Lengkap Ruang Agunan (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
+- [Activity Diagram Login (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Login.png)
+- [Activity Diagram Manajemen Unit dan Akun Admin Unit (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
+- [Activity Diagram Monitoring Unit oleh Superadmin (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
+- [Activity Diagram Pelanggaran dan Pembatasan Akun (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
+- [Activity Diagram Pembelian Barang Harga Tetap (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
+- [Activity Diagram Pembelian Barang Lelang Tertutup (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Lelang%20Tertutup.png)
 
-Contoh menjalankan satu berkas test dengan mengabaikan worktree lokal:
+</details>
 
-```bash
-npx vitest run tests/admin-marketing-form.test.tsx --exclude ".worktrees/**"
-```
+### 13.4 Sequence Diagram
 
-Perintah di atas merupakan panduan verifikasi, bukan pernyataan bahwa seluruh pemeriksaan telah dijalankan pada setiap pembaruan dokumentasi. Pengujian alur pembayaran nyata juga memerlukan database, konfigurasi Midtrans, dan webhook yang dapat diakses.
+Menjelaskan urutan interaksi aktor, antarmuka, layanan, dan penyimpanan data untuk setiap skenario utama.
 
-### 14.2 Pemrosesan otomatis / cron
+![Sequence Diagram](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
 
-Endpoint `/api/cron/proses-lelang` menerima `GET` atau `POST` dengan header `Authorization: Bearer <CRON_SECRET>`. Proses ini menangani settlement lelang dan pemrosesan transaksi terkait, termasuk finalisasi serah-terima yang sudah melewati tenggang.
+<details>
+<summary>Lihat seluruh berkas Sequence Diagram</summary>
 
-Contoh pemanggilan lokal pada PowerShell:
+- [Sequence Diagram Kelola Unit dan Akun Admin Unit (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Kelola%20Unit%20dan%20Akun%20Admin%20Unit.png)
+- [Sequence Diagram Login (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Login.png)
+- [Sequence Diagram Manajemen Unit dan Akun Admin Unit (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
+- [Sequence Diagram Monitoring Unit oleh Superadmin (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
+- [Sequence Diagram Pelanggaran dan Pembatasan Akun (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
+- [Sequence Diagram Pembelian Barang Harga Tetap (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
+- [Sequence Diagram Pembelian Lelang Tertutup (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Lelang%20Tertutup.png)
+- [Sequence Diagram Pengelolaan Barang (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
 
-```powershell
-$cronHeaders = @{ Authorization = "Bearer <nilai-CRON_SECRET-lokal>" }
-Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/cron/proses-lelang" -Headers $cronHeaders
-```
+</details>
 
-Saat memakai `npm run dev` atau `npm run start`, siapkan pemanggilan cron sendiri. Pada container dengan startup bawaan [`Dockerfile`](Dockerfile), [`scripts/start-production.mjs`](scripts/start-production.mjs) menjalankan scheduler: percobaan pertama 10 detik setelah startup dan pengulangan setiap 5 menit. Hasil lelang atau penyelesaian otomatis dapat baru terlihat setelah siklus pemrosesan berikutnya.
+### 13.5 Flowchart
 
-### 14.3 Docker dan penyimpanan unggahan
+Merangkum percabangan proses bisnis utama serta menyediakan referensi simbol yang digunakan dalam diagram.
 
-Dockerfile menggunakan build multi-stage dan output standalone. Pada Dokploy, gunakan environment domain serta database tujuan yang benar, sediakan `CRON_SECRET`, dan arahkan volume persisten ke lokasi `UPLOADS_DIR` agar media barang, bukti pembayaran, dan bukti serah-terima tetap tersedia setelah redeploy. Contoh lokasi volume: `/app/uploads`.
+![Flowchart](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
 
-Startup container juga menjalankan migrasi/perbaikan data serta audit yang tercantum dalam `start-production.mjs`. Tinjau script dan cadangan database sebelum memakai container terhadap database yang sudah berisi data. Pembaruan README tidak dengan sendirinya melakukan deployment atau mengubah database.
+<details>
+<summary>Lihat seluruh berkas Flowchart</summary>
 
-### 14.4 Batas akses dan perlindungan data
+- [Flowchart Proses Bisnis Utama (PNG)](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
+- [Simbol-Simbol Flowchart (1) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%281%29.png)
+- [Simbol-Simbol Flowchart (2) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%282%29.png)
+- [Simbol-Simbol Flowchart (3) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%283%29.png)
+- [Simbol-Simbol Flowchart (4) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%284%29.png)
+- [Simbol-Simbol Flowchart (5) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%285%29.png)
+- [Simbol-Simbol Flowchart (6) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%286%29.png)
 
-Sesi membedakan buyer, Admin Unit, dan Superadmin; akses operasional Admin Unit dibatasi menurut unitnya. Nilai penawaran tidak dibuka melalui respons tampilan peserta/pengelola selama lelang aktif. Endpoint cron memerlukan secret, unggahan diperiksa sesuai jenis dan ukuran yang didukung, dan pembayaran Midtrans diperiksa pada server sebelum status transaksi berubah.
+</details>
 
-Konfigurasi respons menyertakan CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, dan `Permissions-Policy`. Perlindungan tersebut merupakan bagian implementasi, bukan pernyataan bahwa prototype telah melalui audit keamanan produksi menyeluruh.
+### 13.6 Perancangan Database
 
-<a id="dokumentasi-pendukung"></a>
-## 15. Dokumentasi pendukung dan batasan
+Menyajikan hubungan entitas melalui ERD dan struktur penyimpanan melalui physical database diagram.
 
-| Dokumen | Isi |
+![Perancangan Database](docs/Database/ERD/FIX%20ERD.png)
+
+<details>
+<summary>Lihat seluruh berkas Perancangan Database</summary>
+
+- [FIX ERD (PNG)](docs/Database/ERD/FIX%20ERD.png)
+- [Physical Database (PNG)](docs/Database/Physcial%20Database/Physical%20Database.png)
+
+</details>
+
+<a id="performance-testing"></a>
+## 14. Performance Testing
+
+Pengujian performa mendokumentasikan perilaku aplikasi pada skenario akses dan transaksi menggunakan Apache JMeter. Laporan mencakup jumlah sampel, waktu respons, persentase kesalahan, dan throughput sesuai hasil pada masing-masing gambar.
+
+| Skenario | Tujuan evaluasi |
 | --- | --- |
-| [Antarmuka Sistem](docs/Antarmuka%20Sistem/) | Seluruh gambar asli yang ditampilkan dalam README ini. |
-| [Diagram sistem](docs/diagrams/) | Diagram kelas, ERD, sequence diagram, dan berkas sumber yang tersedia. |
-| [Desain implementasi](docs/superpowers/specs/) | Keputusan desain tiap fitur; dokumen historis perlu dibandingkan dengan kode terbaru. |
-| [Rencana implementasi](docs/superpowers/plans/) | Rincian pekerjaan dan verifikasi fitur pada saat pengembangan. |
-| [Runbook](docs/runbooks/) | Panduan operasional khusus yang tersedia di repository. |
-| [Dokumen UAT](docs/uat/) | Kuesioner dan materi evaluasi pengguna. |
-| [Konfigurasi contoh](.env.example) | Daftar environment tanpa kredensial nyata. |
-| [Perintah proyek](package.json) | Script pengembangan, migrasi, pengujian, dan perbaikan data. |
+| Akses Katalog | Mengamati respons saat pengguna membuka katalog barang. |
+| Akses Login | Mengamati respons autentikasi pada variasi jumlah pengguna virtual. |
+| Akses Transaksi | Mengamati respons ketika pengguna mengakses informasi transaksi. |
+| Pembelian Barang Harga Tetap | Mengamati perilaku proses pembelian pada beban pengujian. |
+| Pengajuan Penawaran Lelang Tertutup | Mengamati respons pengajuan bid pada variasi beban pengujian. |
 
-Dokumentasi galeri mencakup semua gambar sumber yang tersedia, termasuk variasi kondisi dan arsip; bukan klaim bahwa setiap modal atau keadaan aplikasi telah direkam. Tampilan dapat berubah mengikuti ukuran layar, hak akses, konfigurasi, dan data pada saat aplikasi dijalankan.
+Hasil merupakan rekaman pengujian pada lingkungan dan skenario tertentu, bukan jaminan kapasitas produksi. Persentase kesalahan perlu dibaca bersama beban dan skenario uji; keberadaan laporan tidak berarti seluruh skenario bebas kesalahan.
 
-Ruang Agunan dikembangkan untuk tugas akhir dan demonstrasi akademik. Penggunaan transaksi production memerlukan penyiapan operasional, kredensial, evaluasi keamanan, dan tata kelola data di luar cakupan dokumentasi prototype ini.
+<details>
+<summary>Lihat laporan Performance Testing</summary>
+
+### Akses Katalog
+
+![Hasil pengujian Akses Katalog](docs/Performance%20Testing/Akses%20Katalog/Gambar%20Performance%20Test%20Akses%20Katalog.png)
+
+### Akses Login
+
+![Hasil pengujian Akses Login](docs/Performance%20Testing/Akses%20Login/Gambar%20Performance%20Test%20Akses%20Login.png)
+
+### Akses Transaksi
+
+![Hasil pengujian Akses Transaksi](docs/Performance%20Testing/Akses%20Transaksi/Gambar%20Performance%20Test%20Akses%20Transaksi.png)
+
+### Pembelian Barang Harga Tetap
+
+![Hasil pengujian Pembelian Barang Harga Tetap](docs/Performance%20Testing/Pembelian%20Barang%20Harga%20Tetap/Gambar%20Performance%20Test%20Pembelian%20Barang%20Harga%20Tetap.png)
+
+### Pengajuan Penawaran Lelang Tertutup
+
+![Hasil pengujian Pengajuan Penawaran Lelang Tertutup](docs/Performance%20Testing/Pengajuan%20Penawaran%20Lelang%20Tertutup/Gambar%20Performance%20Test%20Pengajuan%20Penawaran%20Lelang%20Tertutup.png)
+
+</details>
+
+<a id="disclaimer"></a>
+## 15. Cakupan dokumentasi dan disclaimer
+
+Dokumentasi ini mencakup 68 screenshot antarmuka, diagram analisis dan perancangan, serta lima laporan visual pengujian performa. Diagram dan screenshot merupakan artefak pada saat penyusunan; tampilannya dapat berbeda mengikuti perubahan implementasi, hak akses, ukuran layar, dan data demonstrasi.
+
+README publik berfokus pada produk, arsitektur umum, proses bisnis, dan evaluasi. Kredensial, data akun pengujian, konfigurasi lingkungan, serta prosedur administrasi internal tidak disertakan sebagai materi dokumentasi.
+
+Ruang Agunan dikembangkan untuk tugas akhir Program Studi Teknik Informatika, Universitas Sam Ratulangi. Aplikasi ini merupakan prototype akademik, bukan layanan transaksi resmi lembaga, dan tidak mewakili sistem internal lembaga mana pun.
+
+<p align="center"><a href="#gambaran-sistem">Kembali ke ringkasan proyek ↑</a></p>
