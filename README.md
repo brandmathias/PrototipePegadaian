@@ -1,3 +1,5 @@
+<a id="ruang-agunan"></a>
+
 <p align="center">
   <img src="public/brand/ruang-agunan-icon.png" alt="Logo Ruang Agunan" width="112" />
 </p>
@@ -60,7 +62,7 @@ Dokumentasi ini disesuaikan dengan implementasi pada repository, termasuk pembay
 12. [Tech Stack, arsitektur, dan struktur proyek](#arsitektur)
 13. [Dokumentasi analisis dan desain sistem](#dokumentasi-sistem)
 14. [Performance Testing](#performance-testing)
-15. [Cakupan dokumentasi dan disclaimer](#disclaimer)
+15. [Konteks akademik dan batasan penggunaan](#disclaimer)
 
 <a id="gambaran-sistem"></a>
 ## 1. Gambaran sistem dan peran
@@ -904,13 +906,40 @@ Hasil merupakan rekaman pengujian pada lingkungan dan skenario tertentu, bukan j
 
 </details>
 
+---
+
 <a id="disclaimer"></a>
-## 15. Cakupan dokumentasi dan disclaimer
+## 15. Konteks akademik dan batasan penggunaan
 
-Dokumentasi ini mencakup 68 screenshot antarmuka, diagram analisis dan perancangan, serta lima laporan visual pengujian performa. Diagram dan screenshot merupakan artefak pada saat penyusunan; tampilannya dapat berbeda mengikuti perubahan implementasi, hak akses, ukuran layar, dan data demonstrasi.
+### Konteks pengembangan
 
-README publik berfokus pada produk, arsitektur umum, proses bisnis, dan evaluasi. Kredensial, data akun pengujian, konfigurasi lingkungan, serta prosedur administrasi internal tidak disertakan sebagai materi dokumentasi.
+Ruang Agunan dikembangkan sebagai tugas akhir pada **Program Studi Teknik Informatika, Universitas Sam Ratulangi**. Proyek ini menerapkan analisis kebutuhan, pemodelan sistem, perancangan data, implementasi aplikasi, dan pengujian pada proses pengelolaan aset agunan serta penjualan digital.
 
-Ruang Agunan dikembangkan untuk tugas akhir Program Studi Teknik Informatika, Universitas Sam Ratulangi. Aplikasi ini merupakan prototype akademik, bukan layanan transaksi resmi lembaga, dan tidak mewakili sistem internal lembaga mana pun.
+### Ruang lingkup evaluasi
 
-<p align="center"><a href="#gambaran-sistem">Kembali ke ringkasan proyek ↑</a></p>
+Dokumentasi antarmuka, diagram perancangan, dan laporan pengujian mendukung penelusuran kebutuhan hingga implementasi. Hasil pengujian merepresentasikan skenario dan lingkungan saat evaluasi dilakukan; hasil tersebut tidak menetapkan kapasitas layanan atau kesiapan operasional produksi.
+
+> **Batasan penggunaan**<br />
+> Aplikasi ini merupakan prototype untuk penelitian dan demonstrasi akademik. Ruang Agunan bukan layanan transaksi resmi dan tidak mewakili sistem internal lembaga mana pun.
+
+---
+
+<p align="center">
+  <img src="public/brand/ruang-agunan-icon.png" alt="Logo Ruang Agunan" width="48" />
+</p>
+
+<p align="center">
+  <strong>RUANG AGUNAN</strong><br />
+  <em>Sistem Informasi Pengelolaan Aset Agunan dan Penjualan Digital</em>
+</p>
+
+<p align="center">
+  Tugas Akhir · Program Studi Teknik Informatika<br />
+  <strong>Universitas Sam Ratulangi</strong>
+</p>
+
+<p align="center">
+  <a href="#ruang-agunan">Beranda Dokumentasi</a> ·
+  <a href="#dokumentasi-sistem">Desain Sistem</a> ·
+  <a href="#performance-testing">Evaluasi Performa</a>
+</p>
