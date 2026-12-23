@@ -157,14 +157,66 @@ Pemisahan lapisan membantu menjaga konsistensi aturan bisnis antara antarmuka Bu
 
 ### 3.4 Struktur proyek
 
+Struktur kode disusun berdasarkan area akses pengguna dan tanggung jawab modul. Pohon berikut menampilkan direktori utama serta subdirektori yang relevan untuk memahami implementasi dan artefak penelitian.
+
 ```text
-app/                         Halaman dan layanan aplikasi
-components/                  Komponen antarmuka yang digunakan kembali
-lib/                         Aturan bisnis, kontrak data, dan akses data
-public/                      Identitas visual dan aset statis
-tests/                       Pengujian otomatis
-docs/                        Dokumentasi analisis, desain, dan evaluasi
+.
+├── app/
+│   ├── (auth)/
+│   ├── (public)/
+│   ├── (user)/
+│   ├── admin/
+│   ├── superadmin/
+│   └── api/
+├── components/
+│   ├── ui/
+│   ├── shared/
+│   ├── layout/
+│   ├── auth/
+│   ├── public/
+│   ├── buyer/
+│   ├── admin/
+│   ├── admin-unit/
+│   └── superadmin/
+├── lib/
+│   ├── auth/
+│   ├── contracts/
+│   ├── db/
+│   ├── services/
+│   ├── buyer/
+│   ├── admin-unit/
+│   └── superadmin/
+├── drizzle/
+├── public/
+├── scripts/
+├── tests/
+└── docs/
+    ├── Kerangka Berpikir/
+    ├── Use Case/
+    ├── Activity Diagram/
+    ├── Sequence Diagram/
+    ├── Flowchart/
+    ├── Database/
+    ├── Antarmuka Sistem/
+    └── Performance Testing/
 ```
+
+**Tanggung jawab direktori**
+
+| Direktori | Tanggung jawab dan cakupan |
+| --- | --- |
+| [`app/`](app/) | Mendefinisikan halaman, layout, dan route handler. Grup `(auth)`, `(public)`, dan `(user)` mengelompokkan autentikasi, akses publik, dan area Buyer; `admin/` serta `superadmin/` memuat area pengelola, sedangkan `api/` menyediakan endpoint aplikasi. |
+| [`components/`](components/) | Menyimpan komponen antarmuka. `ui/`, `shared/`, dan `layout/` mendukung penggunaan ulang elemen tampilan; subdirektori peran memuat komponen untuk konteks pengguna masing-masing. |
+| [`lib/`](lib/) | Menampung logika pendukung aplikasi, layanan bisnis, kontrak data, autentikasi, dan akses database. Modul peran serta domain bisnis memisahkan kebutuhan katalog, inventaris, dan transaksi. |
+| [`drizzle/`](drizzle/) | Menyimpan berkas migrasi SQL dan metadata migrasi untuk mencatat evolusi skema database. Definisi skema aplikasi berada di `lib/db/`. |
+| [`public/`](public/) | Menyediakan aset yang dapat diakses browser, termasuk identitas visual, ikon, dan media aplikasi. |
+| [`scripts/`](scripts/) | Menyimpan skrip pendukung migrasi, pemeliharaan data, serta proses server aplikasi. |
+| [`tests/`](tests/) | Memuat pengujian aturan bisnis, layanan, route handler, dan komponen antarmuka untuk memeriksa perilaku serta mencegah regresi. |
+| [`docs/`](docs/) | Menghimpun artefak penelitian dan rekayasa perangkat lunak, dari kerangka berpikir dan pemodelan sistem hingga dokumentasi antarmuka serta evaluasi performa. |
+
+**Hubungan dengan arsitektur.** `app/` dan `components/` membentuk lapisan presentasi; `app/api/` menyediakan antarmuka layanan HTTP; sedangkan modul dalam `lib/` mendukung aturan bisnis dan akses data. `drizzle/` mendokumentasikan perubahan skema, `tests/` memverifikasi perilaku implementasi, dan `docs/` menjelaskan landasan analisis, rancangan, serta evaluasinya.
+
+Pohon direktori ini merupakan ringkasan struktur, bukan inventaris seluruh berkas. Nama dalam tanda kurung pada `app/` merupakan *route group* Next.js untuk pengorganisasian halaman dan tidak menjadi segmen URL. Pembatasan akses tetap diterapkan melalui pemeriksaan sesi, peran, dan unit pada implementasi aplikasi.
 
 <a id="dokumentasi-sistem"></a>
 ## 4. Dokumentasi analisis dan desain sistem
