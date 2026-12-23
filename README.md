@@ -44,7 +44,10 @@ Ruang Agunan merupakan aplikasi web untuk mencatat aset agunan, memasarkan baran
 
 Dokumentasi ini disesuaikan dengan implementasi pada repository, termasuk pembayaran Harga Tetap melalui **Midtrans Snap**, pembatasan transaksi aktif, penyelesaian oleh buyer, notifikasi perangkat, dan pelanggaran berjenjang. Galeri memuat **seluruh 68 screenshot** dalam [`docs/Antarmuka Sistem`](docs/Antarmuka%20Sistem/): 26 gambar antarmuka berdasarkan peran, 15 gambar Harga Tetap terbaru, 18 gambar Lelang Tertutup beserta variasinya, 3 gambar pembatasan akun, dan 6 gambar arsip Harga Tetap.
 
-> Aplikasi ini merupakan prototype akademik, bukan layanan resmi lembaga atau platform transaksi komersial. Screenshot merupakan rekaman skenario demonstrasi pada saat pengambilan; nominal, waktu, pengguna, dan status di dalamnya bukan data langsung dari aplikasi yang sedang berjalan.
+> **Status proyek — Prototipe tugas akhir**<br />
+> Ruang Agunan dikembangkan untuk penelitian, pengujian, dan demonstrasi dalam penyusunan tugas akhir. Aplikasi berjalan sebagai prototipe mandiri dan **belum terhubung dengan sistem maupun basis data internal lembaga mana pun**. Proyek ini bukan aplikasi operasional resmi atau layanan transaksi komersial.
+
+Screenshot merupakan rekaman skenario demonstrasi pada saat pengambilan; nominal, waktu, pengguna, dan status di dalamnya bukan data langsung dari aplikasi yang sedang berjalan.
 
 ## Daftar isi
 
@@ -1163,12 +1166,27 @@ Laporan mengevaluasi pengajuan penawaran pada variasi beban pengguna virtual. In
 
 Ruang Agunan dikembangkan sebagai tugas akhir pada **Program Studi Teknik Informatika, Universitas Sam Ratulangi**. Proyek ini menerapkan analisis kebutuhan, pemodelan sistem, perancangan data, implementasi aplikasi, dan pengujian pada proses pengelolaan aset agunan serta penjualan digital.
 
+### Afiliasi akademik
+
+| Keterangan | Identitas akademik |
+| --- | --- |
+| Perguruan tinggi | Universitas Sam Ratulangi |
+| Fakultas | Fakultas Teknik |
+| Jurusan | Teknik Elektro |
+| Program studi | Teknik Informatika |
+| Lokasi | Manado, Sulawesi Utara |
+| Tahun penyusunan | 2026 |
+
+### Status integrasi sistem
+
+Implementasi ini berdiri sendiri untuk memodelkan dan mengevaluasi alur bisnis dalam lingkup tugas akhir. **Belum terdapat integrasi atau sinkronisasi dengan sistem, basis data, maupun layanan internal lembaga mana pun.** Proses inventaris, pemasaran, transaksi, dan monitoring yang ditampilkan merupakan demonstrasi kemampuan prototipe, bukan representasi operasional lembaga secara langsung.
+
 ### Ruang lingkup evaluasi
 
 Dokumentasi antarmuka, diagram perancangan, dan laporan pengujian mendukung penelusuran kebutuhan hingga implementasi. Hasil pengujian merepresentasikan skenario dan lingkungan saat evaluasi dilakukan; hasil tersebut tidak menetapkan kapasitas layanan atau kesiapan operasional produksi.
 
 > **Batasan penggunaan**<br />
-> Aplikasi ini merupakan prototype untuk penelitian dan demonstrasi akademik. Ruang Agunan bukan layanan transaksi resmi dan tidak mewakili sistem internal lembaga mana pun.
+> Penggunaan aplikasi dibatasi pada penelitian, pengujian, dan demonstrasi akademik. Ruang Agunan bukan layanan resmi, tidak mewakili lembaga mana pun, dan belum ditujukan untuk penyelenggaraan transaksi operasional nyata.
 
 ---
 
@@ -1183,7 +1201,9 @@ Dokumentasi antarmuka, diagram perancangan, dan laporan pengujian mendukung pene
 
 <p align="center">
   Tugas Akhir · Program Studi Teknik Informatika<br />
-  <strong>Universitas Sam Ratulangi</strong>
+  Jurusan Teknik Elektro · Fakultas Teknik<br />
+  <strong>Universitas Sam Ratulangi</strong><br />
+  Manado, Sulawesi Utara · 2026
 </p>
 
 <p align="center">
