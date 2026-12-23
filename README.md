@@ -764,18 +764,19 @@ Dokumentasi disusun dari dasar penelitian dan kebutuhan pengguna, dilanjutkan pe
 | Flowchart | Bagaimana percabangan proses bisnis utama dirangkum? |
 | Database | Bagaimana entitas dan relasi data dimodelkan? |
 
-Setiap kelompok menyediakan pratinjau dan daftar berkas. Klik tautan untuk membaca diagram pada ukuran aslinya; versi PDF tersedia pada artefak yang memilikinya.
+Buka panah pada setiap kelompok untuk menampilkan seluruh diagram langsung di halaman ini. Klik gambar untuk melihat ukuran aslinya; tautan PDF tetap tersedia pada artefak yang memilikinya.
 
 ### 13.1 Kerangka Berpikir
 
 Menjelaskan urutan penelitian dari pengumpulan data, pengembangan sistem, hingga penyusunan laporan.
 
+<details>
+<summary>Lihat diagram Kerangka Berpikir</summary>
+
+#### Kerangka Berpikir
+
 ![Kerangka Berpikir](docs/Kerangka%20Berpikir/Kerangka%20Berpikir.png)
 
-<details>
-<summary>Lihat seluruh berkas Kerangka Berpikir</summary>
-
-- [Kerangka Berpikir (PNG)](docs/Kerangka%20Berpikir/Kerangka%20Berpikir.png)
 
 </details>
 
@@ -783,13 +784,14 @@ Menjelaskan urutan penelitian dari pengumpulan data, pengembangan sistem, hingga
 
 Memetakan aktor dan layanan sistem sehingga cakupan kebutuhan setiap peran dapat ditinjau sebelum membaca alur implementasi.
 
-![Use Case](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
-
 <details>
-<summary>Lihat seluruh berkas Use Case</summary>
+<summary>Lihat diagram Use Case</summary>
 
 - [Use Case Ruang Agunan (PDF)](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.pdf)
-- [Use Case Ruang Agunan (PNG)](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
+#### Use Case Ruang Agunan
+
+![Use Case Ruang Agunan](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
+
 
 </details>
 
@@ -797,19 +799,38 @@ Memetakan aktor dan layanan sistem sehingga cakupan kebutuhan setiap peran dapat
 
 Menggambarkan aktivitas, pembagian tanggung jawab, keputusan, dan jalur alternatif dalam proses aplikasi.
 
-![Activity Diagram](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
-
 <details>
-<summary>Lihat seluruh berkas Activity Diagram</summary>
+<summary>Lihat diagram Activity Diagram</summary>
 
 - [Activity Diagram Lengkap Ruang Agunan (PDF)](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.pdf)
-- [Activity Diagram Lengkap Ruang Agunan (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
-- [Activity Diagram Login (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Login.png)
-- [Activity Diagram Manajemen Unit dan Akun Admin Unit (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
-- [Activity Diagram Monitoring Unit oleh Superadmin (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
-- [Activity Diagram Pelanggaran dan Pembatasan Akun (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
-- [Activity Diagram Pembelian Barang Harga Tetap (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
-- [Activity Diagram Pembelian Barang Lelang Tertutup (PNG)](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Lelang%20Tertutup.png)
+#### Activity Diagram Lengkap Ruang Agunan
+
+![Activity Diagram Lengkap Ruang Agunan](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
+
+#### Activity Diagram Login
+
+![Activity Diagram Login](docs/Activity%20Diagram/Activity%20Diagram%20Login.png)
+
+#### Activity Diagram Manajemen Unit dan Akun Admin Unit
+
+![Activity Diagram Manajemen Unit dan Akun Admin Unit](docs/Activity%20Diagram/Activity%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
+
+#### Activity Diagram Monitoring Unit oleh Superadmin
+
+![Activity Diagram Monitoring Unit oleh Superadmin](docs/Activity%20Diagram/Activity%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
+
+#### Activity Diagram Pelanggaran dan Pembatasan Akun
+
+![Activity Diagram Pelanggaran dan Pembatasan Akun](docs/Activity%20Diagram/Activity%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
+
+#### Activity Diagram Pembelian Barang Harga Tetap
+
+![Activity Diagram Pembelian Barang Harga Tetap](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
+
+#### Activity Diagram Pembelian Barang Lelang Tertutup
+
+![Activity Diagram Pembelian Barang Lelang Tertutup](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Lelang%20Tertutup.png)
+
 
 </details>
 
@@ -817,19 +838,41 @@ Menggambarkan aktivitas, pembagian tanggung jawab, keputusan, dan jalur alternat
 
 Menjelaskan urutan interaksi aktor, antarmuka, layanan, dan penyimpanan data untuk setiap skenario utama.
 
-![Sequence Diagram](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
-
 <details>
-<summary>Lihat seluruh berkas Sequence Diagram</summary>
+<summary>Lihat diagram Sequence Diagram</summary>
 
-- [Sequence Diagram Kelola Unit dan Akun Admin Unit (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Kelola%20Unit%20dan%20Akun%20Admin%20Unit.png)
-- [Sequence Diagram Login (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Login.png)
-- [Sequence Diagram Manajemen Unit dan Akun Admin Unit (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
-- [Sequence Diagram Monitoring Unit oleh Superadmin (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
-- [Sequence Diagram Pelanggaran dan Pembatasan Akun (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
-- [Sequence Diagram Pembelian Barang Harga Tetap (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
-- [Sequence Diagram Pembelian Lelang Tertutup (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Lelang%20Tertutup.png)
-- [Sequence Diagram Pengelolaan Barang (PNG)](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
+#### Sequence Diagram Kelola Unit dan Akun Admin Unit
+
+![Sequence Diagram Kelola Unit dan Akun Admin Unit](docs/Sequence%20Diagram/Sequence%20Diagram%20Kelola%20Unit%20dan%20Akun%20Admin%20Unit.png)
+
+#### Sequence Diagram Login
+
+![Sequence Diagram Login](docs/Sequence%20Diagram/Sequence%20Diagram%20Login.png)
+
+#### Sequence Diagram Manajemen Unit dan Akun Admin Unit
+
+![Sequence Diagram Manajemen Unit dan Akun Admin Unit](docs/Sequence%20Diagram/Sequence%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
+
+#### Sequence Diagram Monitoring Unit oleh Superadmin
+
+![Sequence Diagram Monitoring Unit oleh Superadmin](docs/Sequence%20Diagram/Sequence%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
+
+#### Sequence Diagram Pelanggaran dan Pembatasan Akun
+
+![Sequence Diagram Pelanggaran dan Pembatasan Akun](docs/Sequence%20Diagram/Sequence%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
+
+#### Sequence Diagram Pembelian Barang Harga Tetap
+
+![Sequence Diagram Pembelian Barang Harga Tetap](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
+
+#### Sequence Diagram Pembelian Lelang Tertutup
+
+![Sequence Diagram Pembelian Lelang Tertutup](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Lelang%20Tertutup.png)
+
+#### Sequence Diagram Pengelolaan Barang
+
+![Sequence Diagram Pengelolaan Barang](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
+
 
 </details>
 
@@ -837,18 +880,37 @@ Menjelaskan urutan interaksi aktor, antarmuka, layanan, dan penyimpanan data unt
 
 Merangkum percabangan proses bisnis utama serta menyediakan referensi simbol yang digunakan dalam diagram.
 
-![Flowchart](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
-
 <details>
-<summary>Lihat seluruh berkas Flowchart</summary>
+<summary>Lihat diagram Flowchart</summary>
 
-- [Flowchart Proses Bisnis Utama (PNG)](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
-- [Simbol-Simbol Flowchart (1) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%281%29.png)
-- [Simbol-Simbol Flowchart (2) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%282%29.png)
-- [Simbol-Simbol Flowchart (3) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%283%29.png)
-- [Simbol-Simbol Flowchart (4) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%284%29.png)
-- [Simbol-Simbol Flowchart (5) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%285%29.png)
-- [Simbol-Simbol Flowchart (6) (PNG)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%286%29.png)
+#### Flowchart Proses Bisnis Utama
+
+![Flowchart Proses Bisnis Utama](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
+
+#### Simbol-Simbol Flowchart (1)
+
+![Simbol-Simbol Flowchart (1)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%281%29.png)
+
+#### Simbol-Simbol Flowchart (2)
+
+![Simbol-Simbol Flowchart (2)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%282%29.png)
+
+#### Simbol-Simbol Flowchart (3)
+
+![Simbol-Simbol Flowchart (3)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%283%29.png)
+
+#### Simbol-Simbol Flowchart (4)
+
+![Simbol-Simbol Flowchart (4)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%284%29.png)
+
+#### Simbol-Simbol Flowchart (5)
+
+![Simbol-Simbol Flowchart (5)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%285%29.png)
+
+#### Simbol-Simbol Flowchart (6)
+
+![Simbol-Simbol Flowchart (6)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%286%29.png)
+
 
 </details>
 
@@ -856,13 +918,17 @@ Merangkum percabangan proses bisnis utama serta menyediakan referensi simbol yan
 
 Menyajikan hubungan entitas melalui ERD dan struktur penyimpanan melalui physical database diagram.
 
-![Perancangan Database](docs/Database/ERD/FIX%20ERD.png)
-
 <details>
-<summary>Lihat seluruh berkas Perancangan Database</summary>
+<summary>Lihat diagram Perancangan Database</summary>
 
-- [FIX ERD (PNG)](docs/Database/ERD/FIX%20ERD.png)
-- [Physical Database (PNG)](docs/Database/Physcial%20Database/Physical%20Database.png)
+#### Entity Relationship Diagram (ERD)
+
+![Entity Relationship Diagram (ERD)](docs/Database/ERD/FIX%20ERD.png)
+
+#### Physical Database
+
+![Physical Database](docs/Database/Physcial%20Database/Physical%20Database.png)
+
 
 </details>
 
