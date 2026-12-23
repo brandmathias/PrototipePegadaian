@@ -1170,6 +1170,8 @@ Ruang Agunan dikembangkan sebagai tugas akhir pada **Program Studi Teknik Inform
 
 | Keterangan | Identitas akademik |
 | --- | --- |
+| Pengembang / penulis tugas akhir | **Brando Mathias Zusriadi** |
+| Nomor Induk Mahasiswa (NIM) | 220211060351 |
 | Perguruan tinggi | Universitas Sam Ratulangi |
 | Fakultas | Fakultas Teknik |
 | Jurusan | Teknik Elektro |
@@ -1197,6 +1199,12 @@ Dokumentasi antarmuka, diagram perancangan, dan laporan pengujian mendukung pene
 <p align="center">
   <strong>RUANG AGUNAN</strong><br />
   <em>Sistem Informasi Pengelolaan Aset Agunan dan Penjualan Digital</em>
+</p>
+
+<p align="center">
+  Dikembangkan oleh<br />
+  <strong>Brando Mathias Zusriadi</strong><br />
+  NIM 220211060351
 </p>
 
 <p align="center">
