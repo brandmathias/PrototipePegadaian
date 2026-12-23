@@ -4,503 +4,839 @@
 
 <h1 align="center">Ruang Agunan</h1>
 
-<p align="center">
-  <strong>Prototype Sistem Informasi Pengelolaan Aset Agunan, Harga Tetap, dan Lelang Tertutup</strong>
-</p>
+<p align="center"><strong>Prototype Sistem Informasi Pengelolaan Aset Agunan, Harga Tetap, dan Lelang Tertutup</strong></p>
+<p align="center">Tugas akhir Program Studi Teknik Informatika — Universitas Sam Ratulangi</p>
 
-<p align="center">
-  Project ini dikembangkan sebagai <strong>tugas akhir</strong> dan berfungsi sebagai prototype akademik, bukan platform komersial atau sistem resmi lembaga apa pun.
-</p>
+Ruang Agunan merupakan aplikasi web untuk mencatat aset agunan, memasarkan barang melalui Harga Tetap atau Lelang Tertutup berbasis Vickrey Auction, menangani pembayaran dan serah-terima, serta memantau operasional lintas unit.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Drizzle_ORM-Data_Layer-C5F74F?style=for-the-badge&logo=drizzle&logoColor=111827" alt="Drizzle ORM" />
-</p>
+Dokumentasi ini disesuaikan dengan implementasi pada repository, termasuk pembayaran Harga Tetap melalui **Midtrans Snap**, pembatasan transaksi aktif, penyelesaian oleh buyer, notifikasi perangkat, dan pelanggaran berjenjang. Galeri memuat **seluruh 68 screenshot** dalam [`docs/Antarmuka Sistem`](docs/Antarmuka%20Sistem/): 26 gambar antarmuka berdasarkan peran, 15 gambar Harga Tetap terbaru, 18 gambar Lelang Tertutup beserta variasinya, 3 gambar pembatasan akun, dan 6 gambar arsip Harga Tetap.
 
----
+> Aplikasi ini merupakan prototype akademik, bukan layanan resmi lembaga atau platform transaksi komersial. Screenshot merupakan rekaman skenario demonstrasi pada saat pengambilan; nominal, waktu, pengguna, dan status di dalamnya bukan data langsung dari aplikasi yang sedang berjalan.
 
-## 📌 Deskripsi Project
+## Daftar isi
 
-Ruang Agunan adalah aplikasi web full-stack yang mensimulasikan proses pengelolaan aset agunan secara digital. Aplikasi ini menyediakan alur untuk pengunjung, buyer, Admin Unit, dan Superadmin dalam satu sistem yang saling terhubung.
+1. [Gambaran sistem dan peran](#gambaran-sistem)
+2. [Fitur dan aturan bisnis terbaru](#fitur-terbaru)
+3. [Alur proses menyeluruh](#alur-proses)
+4. [Antarmuka Guest atau Publik](#antarmuka-publik)
+5. [Antarmuka Buyer](#antarmuka-buyer)
+6. [Antarmuka Admin Unit](#antarmuka-admin)
+7. [Antarmuka Superadmin](#antarmuka-superadmin)
+8. [Dokumentasi proses Harga Tetap](#proses-harga-tetap)
+9. [Dokumentasi proses Lelang Tertutup](#proses-lelang)
+10. [Pelanggaran dan pembatasan akun](#pembatasan-akun)
+11. [Arsip implementasi Harga Tetap lama](#arsip-lama)
+12. [Arsitektur, teknologi, dan struktur proyek](#arsitektur)
+13. [Menjalankan proyek dan konfigurasi](#menjalankan-proyek)
+14. [Verifikasi dan pengoperasian](#verifikasi-operasional)
+15. [Dokumentasi pendukung dan batasan](#dokumentasi-pendukung)
 
-Melalui Ruang Agunan, pengguna dapat melihat katalog aset, menyimpan wishlist, membeli barang Harga Tetap, mengikuti Lelang Tertutup, memantau transaksi, menerima notifikasi, mencetak nota, dan membaca pusat bantuan. Dari sisi operasional, Admin Unit dapat mengelola barang, waktu jatuh tempo, pemasaran, transaksi, verifikasi pembayaran, bukti serah-terima, dan riwayat barang. Superadmin dapat memantau performa nasional, unit, admin, blacklist, serta kebijakan pelanggaran.
+<a id="gambaran-sistem"></a>
+## 1. Gambaran sistem dan peran
 
-Project ini menekankan alur transaksi yang jelas, privasi penawaran pada Lelang Tertutup, dashboard laporan yang mudah dibaca, dan dokumentasi yang siap dipakai untuk kebutuhan presentasi tugas akhir.
+Sistem menghubungkan kegiatan operasional unit dengan pengalaman pembeli. Barang dicatat bersama identitas nasabah, kode SBG, spesifikasi, media, serta jatuh tempo. Setelah memenuhi ketentuan pemasaran, Admin Unit menerbitkan sesi penjualan. Buyer bertransaksi melalui katalog, sementara Superadmin memantau hasil lintas unit.
 
----
-
-## 💎 Keunggulan Aplikasi
-
-Ruang Agunan tidak hanya berfungsi sebagai katalog aset, tetapi juga sebagai prototype sistem transaksi yang menggabungkan pengalaman buyer, operasional Admin Unit, dan monitoring Superadmin dalam satu alur yang utuh.
-
-| Keunggulan | Penjelasan |
-| --- | --- |
-| Lelang Tertutup berbasis Vickrey Auction | Buyer dapat memasang penawaran terbaik tanpa melihat angka peserta lain. Pemenang ditentukan oleh sistem setelah deadline berdasarkan bid valid yang masuk. |
-| Bid privat internal | Nominal serta identitas penawar disimpan di database internal yang hanya dapat diakses operator berwenang; UI dan API menampilkannya sebagai data tersensor selama lelang aktif. |
-| Privasi peserta | Peserta lain tidak mengetahui nominal maupun identitas penawar selama lelang berlangsung. |
-| Settlement otomatis | Setelah deadline, backend menentukan pemenang dari bid internal, lalu membuat transaksi pemenang secara otomatis. |
-| Pemasaran berbasis jatuh tempo | Barang hanya dapat dipasarkan setelah jatuh tempo lewat; aturan ini diperiksa pada UI dan backend. |
-| Pembayaran dan serah-terima terdokumentasi | Bukti transfer dapat diverifikasi atau ditolak dengan alasan, sedangkan bukti serah-terima menjadi bagian dari penyelesaian transaksi. |
-| Role-based workflow | Guest, Buyer, Admin Unit, dan Superadmin memiliki hak akses berbeda agar data operasional tetap terkontrol. |
-| Dashboard laporan | Admin Unit dan Superadmin dapat membaca tren nilai transaksi, volume, periode, dan rincian Harga Tetap serta Lelang Tertutup melalui chart interaktif. |
-| Audit dan pembatasan akun | Riwayat barang, transaksi, notifikasi, pelanggaran, dan blacklist membantu proses audit serta menjaga kedisiplinan pembayaran. |
-| Dokumentasi akademik | PRD dan README disusun agar fitur, mekanisme teknis, dan batasan tugas akhir dapat dijelaskan secara profesional. |
-
----
-
-## Aturan Level Pelanggaran
-
-| Level | Dampak | Durasi |
+| Peran | Tanggung jawab | Halaman utama |
 | --- | --- | --- |
-| Level 1 | Buyer tidak bisa menawar pada Lelang Tertutup, tetapi masih bisa membeli barang Harga Tetap. | 7 hari |
-| Level 2 | Buyer tidak bisa menawar pada Lelang Tertutup dan tidak bisa membeli barang Harga Tetap. | 30 hari |
-| Level 3 | Akun buyer ditangguhkan sehingga tidak bisa login masuk ke dalam sistem. | 365 hari |
+| Guest / Publik | Menelusuri katalog, membaca detail barang dan bantuan, mendaftar atau masuk. | `/katalog`, `/katalog/[id]`, `/bantuan`, `/login`, `/register` |
+| Buyer | Menyimpan wishlist, membeli Harga Tetap, mengikuti lelang, membayar, mengonfirmasi transaksi selesai, serta membaca notifikasi dan riwayat pelanggaran. | `/dashboard`, `/wishlist`, `/transaksi`, `/riwayat-bid`, `/pelanggaran`, `/notifikasi`, `/profil` |
+| Admin Unit | Mengelola barang dan pemasaran unit sendiri, memproses pembayaran lelang, mengunggah bukti serah-terima, serta membaca laporan dan riwayat. | `/admin`, `/admin/barang`, `/admin/pemasaran`, `/admin/transaksi`, `/admin/blacklist` |
+| Superadmin | Mengelola unit, rekening, Admin Unit dan akun Superadmin; memantau transaksi, barang, laporan, serta pelanggaran lintas unit. | `/superadmin`, `/superadmin/manajemen-unit`, `/superadmin/manajemen-superadmin`, `/superadmin/monitoring-unit`, `/superadmin/blacklist` |
 
----
+Akses `/` mengarahkan pengunjung ke katalog atau halaman sesuai sesi dan perannya. Pendaftaran publik membuat akun buyer; akun pengelola ditangani melalui area administrasi.
 
-## 👨‍🎓 Identitas Pengembang
+<a id="fitur-terbaru"></a>
+## 2. Fitur dan aturan bisnis terbaru
 
-| Informasi | Detail |
+| Modul | Perilaku yang tersedia |
 | --- | --- |
-| Nama | Brando Mathias Zusriadi |
-| NIM | 220211060351 |
-| Program Studi | Teknik Informatika |
-| Universitas | Universitas Sam Ratulangi |
-| Konteks | Project Tugas Akhir |
+| Katalog | Pencarian dan filter barang, detail media dan spesifikasi, identitas unit, status ketersediaan, Harga Tetap dan Lelang Tertutup. |
+| Inventaris | Pencatatan dan koreksi data barang/nasabah, media, jatuh tempo, perpanjangan, penebusan, jaminan kembali, pemasaran, serta riwayat perubahan. |
+| Harga Tetap | Checkout melalui Midtrans Snap; reservasi pembayaran 15 menit; satu invoice Harga Tetap aktif per buyer dan perlindungan barang dari klaim bersamaan. |
+| Lelang Tertutup | Penawaran privat selama sesi aktif, pembatasan mengikuti sesi lain saat masih memiliki penawaran aktif, penentuan pemenang dan harga bayar setelah deadline. |
+| Pembayaran lelang | Unggah bukti transfer untuk diverifikasi/ditolak Admin Unit, atau konfirmasi pembayaran langsung oleh Admin Unit. |
+| Penyelesaian | Pembayaran lunas dilanjutkan bukti serah-terima dari Admin Unit dan konfirmasi selesai oleh buyer; tersedia penyelesaian otomatis setelah tenggang 3 hari dari unggah bukti melalui cron. |
+| Notifikasi | Pusat notifikasi sesuai peran, penanda belum dibaca, tandai semua dibaca, dan Web Push setelah pengguna memberi izin perangkat. |
+| Laporan | Ringkasan nilai dan volume transaksi, tren Harga Tetap dan Lelang Tertutup, filter periode, serta monitoring unit. |
+| Pelanggaran | Riwayat gagal bayar lelang lintas unit, eskalasi pembatasan akun, dan informasi masa pembatasan. |
+| Nota | Halaman nota transaksi untuk buyer dan pengelola dengan tampilan siap cetak. |
 
----
+**Makna status transaksi:** `menunggu_pembayaran` menunjukkan tagihan aktif; `bukti_diunggah` merupakan tahap pemeriksaan bukti pada alur pembayaran manual lelang; `lunas` berarti pembayaran sudah sah, tetapi penyelesaian serah-terima masih perlu dipantau; `selesai` berarti transaksi telah dituntaskan. Pembayaran gagal dan bukti ditolak ditampilkan sebagai kondisi tersendiri. Karena itu, **pembayaran berhasil tidak langsung berarti buyer sudah menyelesaikan transaksi**.
 
-## ✨ Fitur Utama
+Harga Tetap terbaru menggunakan konfirmasi pembayaran dari server Midtrans. Admin Unit tidak lagi memverifikasi bukti transfer manual untuk transaksi Harga Tetap Midtrans. Konfirmasi pada browser memperbarui tampilan, sedangkan status pembayaran berasal dari pemeriksaan server. Galeri implementasi lama tetap tersedia pada bagian arsip.
 
-### 🏠 Beranda dan Katalog Publik
-
-Beranda dan katalog menjadi pintu masuk pengguna untuk melihat aset yang sedang tersedia. Pengguna dapat membuka detail barang, melihat media, membaca informasi unit, dan memahami status pemasaran.
-
-Fitur:
-
-- Katalog aset dengan filter dan sortir.
-- Detail barang dengan galeri foto/video.
-- Statistik ringkas seperti jumlah dilihat, disukai, dan peserta.
-- Mode pemasaran Harga Tetap dan Lelang Tertutup.
-- Sesi pemasaran baru, termasuk pemasaran ulang, tampil paling atas berdasarkan waktu publikasi terbaru.
-
-**Screenshot**
+<a id="alur-proses"></a>
+## 3. Alur proses menyeluruh
 
 ```text
-docs/readme-screenshots/01-beranda.png
-docs/readme-screenshots/02-katalog.png
-docs/readme-screenshots/03-detail-barang.png
+Superadmin menyiapkan unit, rekening, dan akun pengelola
+  → Admin Unit mencatat barang, nasabah, spesifikasi, media, dan jatuh tempo
+  → Barang yang memenuhi syarat dipasarkan
+      ├─ Harga Tetap → reservasi → Midtrans → pembayaran lunas
+      └─ Lelang Tertutup → bid → deadline → hasil → pembayaran pemenang
+  → Admin Unit mengunggah bukti serah-terima setelah pembayaran sah
+  → Buyer mengonfirmasi transaksi selesai
+      └─ Cron dapat menyelesaikan otomatis setelah tenggang 3 hari
+  → Nota, riwayat, notifikasi, dan monitoring mencerminkan progres transaksi
 ```
 
-<img src="docs/readme-screenshots/01-beranda.png" alt="Beranda Ruang Agunan" width="100%" />
+Jika pembayaran Harga Tetap gagal atau kedaluwarsa, reservasi dilepas sesuai proses sinkronisasi dan barang dapat tersedia kembali. Jika pemenang lelang gagal membayar sampai batas waktu, sistem memproses pelanggaran dan pembatasan akun sesuai kebijakan. Barang yang akan dijual kembali mengikuti proses pemasaran ulang.
 
----
+## Panduan membaca galeri
 
-### 🛒 Buyer Area
+Setiap gambar diberi nomor, tujuan layar, dan penjelasan posisi dalam alur. Klik gambar untuk melihat berkas pada resolusi aslinya. Nama dan lokasi berkas sumber dipertahankan; spasi pada tautan dikodekan agar gambar dapat ditampilkan di repository. Tampilan berdasarkan peran dijelaskan lebih dahulu, kemudian proses bisnis disusun dari awal sampai selesai.
 
-Buyer Area menyediakan pengalaman pengguna untuk mengikuti transaksi dari awal sampai selesai. Buyer dapat menyimpan barang, membeli barang Harga Tetap, mengikuti Lelang Tertutup, melihat transaksi, dan membaca notifikasi.
 
-Fitur:
+<a id="antarmuka-publik"></a>
+## 4. Antarmuka Guest / Publik
 
-- Dashboard buyer.
-- Wishlist barang.
-- Pembelian Harga Tetap melalui transfer.
-- Upload bukti pembayaran Harga Tetap dalam format JPG, PNG, atau PDF (maksimum 5 MB).
-- Bid Lelang Tertutup.
-- Riwayat transaksi.
-- Riwayat bid.
-- Halaman menang dan bukan pemenang.
-- Nota transaksi.
-- Pusat Bantuan.
-- Riwayat pelanggaran dan pembatasan akun bila kewajiban pembayaran lelang tidak diselesaikan.
+Area publik menjadi pintu masuk untuk mengenali barang dan memahami prosedur pembelian sebelum pengguna melakukan transaksi melalui akun buyer.
 
-**Screenshot**
 
-```text
-docs/readme-screenshots/04-dashboard-buyer.png
-docs/readme-screenshots/05-wishlist.png
-docs/readme-screenshots/06-transaksi-buyer.png
-docs/readme-screenshots/07-pusat-bantuan.png
-```
+### Gambar 01. Katalog publik
 
-<img src="docs/readme-screenshots/04-dashboard-buyer.png" alt="Dashboard Buyer Ruang Agunan" width="100%" />
+Menampilkan daftar barang dalam kartu produk beserta harga, mode penjualan, dan statusnya. Panel pencarian serta filter membantu mempersempit pilihan sebelum pengunjung membuka detail barang.
 
----
+![Katalog publik](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Guest%20%28Publik%29/Halaman%20Katalog.png)
 
-### 🔒 Lelang Tertutup
 
-Lelang Tertutup dirancang dengan pendekatan Vickrey Auction. Pada mekanisme ini, buyer mengirim penawaran secara tertutup, lalu sistem menentukan hasil setelah deadline. Keunggulan utamanya adalah buyer dapat memasang nilai terbaik sejak awal tanpa harus melihat atau menebak strategi peserta lain.
+### Gambar 02. Login
 
-Selama lelang berlangsung, nominal bid tetap privat. Peserta lain, Admin Unit, dan Superadmin tidak mengetahui nominal bid sebelum lelang berakhir. Angka bid baru diproses oleh backend ketika periode lelang selesai.
+Form masuk menggunakan identitas akun dan kata sandi. Setelah autentikasi, sistem mengarahkan pengguna sesuai perannya; buyer yang terkena penangguhan login menerima informasi pembatasan.
 
-Fitur:
+![Login](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Guest%20%28Publik%29/Halaman%20Login.png)
 
-- Form bid dengan validasi harga dasar.
-- Persetujuan konsekuensi pembayaran sebelum bid dikirim.
-- Nominal bid disimpan tertutup sampai deadline.
-- Hasil menang/kalah setelah lelang selesai.
-- Transaksi otomatis untuk pemenang.
-- Pembatasan akun jika pemenang tidak menyelesaikan pembayaran.
 
-Mekanisme Vickrey Auction:
+### Gambar 03. Registrasi buyer
 
-- Semua peserta mengirim bid secara tertutup.
-- Sistem menentukan pemenang dari bid valid tertinggi setelah deadline.
-- Jika ada lebih dari satu bid valid, harga akhir mengacu pada bid valid tertinggi kedua.
-- Jika hanya ada satu bid valid, harga akhir memakai harga dasar.
-- Jika ada nominal tertinggi yang sama, bid yang masuk lebih awal menjadi prioritas.
-- Pada nominal tertinggi yang sama, harga akhir mengikuti nilai bid yang sama tersebut karena bid runner-up setara.
-- Jika tidak ada bid valid, sesi dinyatakan gagal dan barang dapat dipasarkan ulang.
-- Buyer yang menang masuk ke alur pembayaran langsung di unit dengan batas waktu 24 jam.
+Form pendaftaran memuat nama lengkap, nomor telepon, alamat email, dan kata sandi. Akun ini digunakan untuk wishlist, pembelian, penawaran, serta pemantauan transaksi.
 
-Mekanisme bid privat internal:
+![Registrasi buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Guest%20%28Publik%29/Halaman%20Register.png)
 
-```text
-Buyer mengirim bid
-  -> nominal disimpan pada database internal
-  -> UI dan API menyensor nominal serta identitas penawar selama lelang aktif
-  -> setelah deadline, backend membaca bid internal
-  -> sistem menentukan pemenang dan membuat transaksi
-```
 
-Keamanan konsep ini berada pada pembatasan akses database dan endpoint berbasis peran. Database dikelola sebagai area internal; bukan data publik untuk buyer. Bid privat ini bukan enkripsi database; operator infrastruktur yang memiliki akses database tetap harus dibatasi secara ketat.
+### Gambar 04. Pusat Bantuan
 
-**Screenshot**
+Menyediakan pencarian dan daftar pertanyaan mengenai pembayaran, penawaran, hasil lelang, serta penggunaan aplikasi. Pengunjung dapat membaca panduan sebelum masuk ke alur transaksi.
 
-```text
-docs/readme-screenshots/08-form-bid.png
-docs/readme-screenshots/09-hasil-pemenang.png
-docs/readme-screenshots/10-bukan-pemenang.png
-```
+![Pusat Bantuan](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Guest%20%28Publik%29/Halaman%20Pusat%20Bantuan.png)
 
-<img src="docs/readme-screenshots/08-form-bid.png" alt="Form Bid Lelang Tertutup" width="100%" />
 
----
+<a id="antarmuka-buyer"></a>
+## 5. Antarmuka Buyer
 
-### 🧾 Transaksi, Pembayaran, dan Nota
+Buyer memperoleh ringkasan aktivitas, daftar barang yang disimpan, progres transaksi, dan informasi pembatasan melalui halaman berikut.
 
-Modul transaksi membantu buyer dan Admin Unit mengikuti status pembayaran dengan jelas. Bukti pembayaran dapat diverifikasi, transaksi dapat diselesaikan, dan nota dapat dicetak setelah pembayaran valid.
 
-Fitur:
+### Gambar 05. Beranda buyer
 
-- Upload bukti transfer JPG, PNG, atau PDF dengan batas 5 MB.
-- Verifikasi atau penolakan bukti pembayaran oleh Admin Unit beserta alasan penolakan.
-- Konfirmasi bayar langsung khusus transaksi pemenang Lelang Tertutup.
-- Upload bukti serah-terima oleh Admin Unit dan penyelesaian transaksi setelah syarat terpenuhi.
-- Riwayat transaksi.
-- Nota transaksi print-friendly.
+Menampilkan sapaan pengguna, status pembatasan akun, ringkasan aktivitas, serta tautan menuju pekerjaan yang perlu ditindaklanjuti. Beranda membantu buyer mengetahui kondisi akun sebelum membeli atau menawar.
 
-**Screenshot**
+![Beranda buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Beranda%20Buyer.png)
 
-```text
-docs/readme-screenshots/11-detail-transaksi.png
-docs/readme-screenshots/12-verifikasi-pembayaran.png
-docs/readme-screenshots/13-nota-transaksi.png
-```
 
-<img src="docs/readme-screenshots/11-detail-transaksi.png" alt="Detail Transaksi Ruang Agunan" width="100%" />
+### Gambar 06. Wishlist
 
----
+Mengumpulkan barang yang ditandai oleh buyer. Informasi harga dan mode penjualan tetap ditampilkan agar buyer dapat membuka kembali detail barang yang diminati.
 
-### 🧑‍💼 Admin Unit
+![Wishlist](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Wishlist.png)
 
-Admin Unit memiliki workspace untuk mengelola data operasional unit. Area ini dibuat agar operator dapat membaca status barang, pemasaran, transaksi, dan pelanggaran secara cepat.
 
-Fitur:
+### Gambar 07. Daftar transaksi buyer
 
-- Dashboard unit.
-- Kelola barang.
-- Tambah dan edit barang.
-- Pengaturan tanggal, jam, menit, dan detik jatuh tempo.
-- Upload media barang.
-- Riwayat barang.
-- Pemasaran Harga Tetap dan Lelang Tertutup setelah jatuh tempo lewat.
-- Verifikasi pembayaran.
-- Upload bukti serah-terima.
-- Blacklist unit.
-- Profil Admin Unit.
+Menyajikan transaksi dengan barang, nominal, dan status progresnya. Filter dan tab membantu membedakan transaksi yang masih perlu dibayar, diproses, atau sudah masuk riwayat.
 
-**Screenshot**
+![Daftar transaksi buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Transaksi.png)
 
-```text
-docs/readme-screenshots/14-dashboard-admin-unit.png
-docs/readme-screenshots/15-kelola-barang.png
-docs/readme-screenshots/16-pemasaran-admin-unit.png
-docs/readme-screenshots/17-riwayat-barang.png
-```
 
-<img src="docs/readme-screenshots/14-dashboard-admin-unit.png" alt="Dashboard Admin Unit Ruang Agunan" width="100%" />
+### Gambar 08. Pelanggaran buyer
 
----
+Menjelaskan pembatasan yang sedang berlaku, fitur yang terdampak, sisa waktu, dan riwayat pelanggaran. Buyer dapat menelusuri penyebab pembatasan tanpa bergantung pada pesan singkat saat tombol transaksi ditolak.
 
-### 📊 Dashboard Laporan
+![Pelanggaran buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Pelanggaran.png)
 
-Dashboard laporan membantu Admin Unit dan Superadmin membaca performa transaksi. Chart dirancang rapi, tidak menampilkan semua label tanggal, dan mendukung tooltip detail saat disorot.
 
-Fitur:
+### Gambar 09. Pusat notifikasi buyer
 
-- Tren nilai transaksi.
-- Seri Harga Tetap dan Lelang Tertutup.
-- Tooltip tanggal, nilai, dan volume transaksi.
-- Filter periode dan rentang kustom.
-- Sumbu chart yang bersih dan mudah dipindai.
+Menampilkan pemberitahuan terkait pembayaran, lelang, dan aktivitas transaksi. Tersedia penyaringan notifikasi belum dibaca serta tindakan tandai semua dibaca.
 
-**Screenshot**
+![Pusat notifikasi buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Notifikasi.png)
 
-```text
-docs/readme-screenshots/18-chart-admin-unit.png
-docs/readme-screenshots/19-chart-superadmin.png
-```
 
-<img src="docs/readme-screenshots/18-chart-admin-unit.png" alt="Chart Laporan Ruang Agunan" width="100%" />
+### Gambar 10. Notifikasi buyer pada perangkat
 
----
+Mendokumentasikan pusat notifikasi pada layar ponsel dan pemberitahuan yang tampil melalui sistem perangkat. Notifikasi membantu buyer mengetahui perubahan transaksi di luar halaman detail.
 
-### 🛡️ Superadmin
+![Notifikasi buyer pada perangkat](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Notifikasi%20Buyer.png)
 
-Superadmin mengelola data lintas unit dan memiliki akses monitoring nasional. Area ini berfungsi untuk melihat performa, mengelola unit, admin, akun superadmin, blacklist, dan kebijakan pelanggaran.
 
-Fitur:
+### Gambar 11. Web Push pada ponsel
 
-- Dashboard nasional.
-- Kelola unit.
-- Kelola rekening unit.
-- Kelola Admin Unit.
-- Kelola akun Superadmin.
-- Monitoring nasional dan per unit.
-- Blacklist global.
-- Kebijakan pelanggaran.
-- Profil Superadmin.
+Memperlihatkan notifikasi aplikasi pada panel notifikasi perangkat. Pengiriman memerlukan dukungan browser, izin pengguna, dan konfigurasi Web Push; penerimaan tidak mewajibkan pemasangan PWA atau fitur offline.
 
-**Screenshot**
+![Web Push pada ponsel](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Notifikasi%20Mobile.jpg)
 
-```text
-docs/readme-screenshots/20-dashboard-superadmin.png
-docs/readme-screenshots/21-manajemen-unit.png
-docs/readme-screenshots/22-blacklist-global.png
-docs/readme-screenshots/23-kebijakan-pelanggaran.png
-```
 
-<img src="docs/readme-screenshots/20-dashboard-superadmin.png" alt="Dashboard Superadmin Ruang Agunan" width="100%" />
+### Gambar 12. Profil buyer
 
----
+Merangkum identitas, informasi kontak, keamanan akun, sesi, dan informasi pembatasan. Pengguna dapat memperbarui profil dan mengelola kata sandi melalui tindakan yang disediakan.
 
-## 🔄 Mekanisme End-to-End Aplikasi
+![Profil buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Profil%20Buyer.png)
 
-Alur Ruang Agunan dirancang agar setiap role memiliki bagian kerja yang jelas dan saling terhubung.
 
-```text
-Admin Unit mencatat barang
-  -> barang diberi media, detail aset, dan waktu jatuh tempo
-  -> setelah jatuh tempo lewat, barang dipasarkan sebagai Harga Tetap atau Lelang Tertutup
-  -> Guest/Buyer melihat katalog dan detail barang
-  -> Buyer membeli Harga Tetap atau mengirim bid Lelang Tertutup
-  -> sistem membuat transaksi atau menunggu settlement lelang
-  -> Admin Unit memverifikasi pembayaran dan mengunggah bukti serah-terima
-  -> Buyer menerima notifikasi dan nota
-  -> Superadmin memantau unit, transaksi, blacklist, dan laporan nasional
-```
+<a id="antarmuka-admin"></a>
+## 6. Antarmuka Admin Unit
 
-Nilai yang ditekankan:
+Area operasional dibatasi pada unit milik Admin Unit yang masuk. Urutan halaman mendukung pemantauan, pencatatan barang, pemasaran, pemeriksaan riwayat, dan tindak lanjut transaksi.
 
-- Buyer mendapat pengalaman transaksi yang jelas dari katalog sampai nota.
-- Admin Unit memiliki workspace operasional untuk mengelola barang, pemasaran, pembayaran, dan riwayat.
-- Superadmin memiliki pandangan nasional untuk monitoring, kebijakan, dan pengawasan blacklist.
-- Sistem menjaga privasi bid sebelum deadline, tetapi tetap menyediakan hasil yang dapat diaudit setelah settlement.
-- Dashboard laporan membantu membaca performa Harga Tetap dan Lelang Tertutup secara terpisah.
 
----
+### Gambar 13. Dashboard Admin Unit
 
-## 🗂️ Format Screenshot README
+Menampilkan ringkasan kondisi unit, checklist aktivitas, dan grafik laporan transaksi. Filter periode membantu membaca perkembangan Harga Tetap serta Lelang Tertutup.
 
-Letakkan gambar screenshot di folder berikut:
+![Dashboard Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Dashboard%20Admin%20Unit.png)
 
-```text
-docs/readme-screenshots/
-```
 
-Gunakan format penamaan berikut agar README langsung terbaca rapi:
+### Gambar 14. Kelola Barang
 
-| No | Nama File | Isi Screenshot |
+Daftar inventaris memuat identitas barang, nasabah, tanggal, nilai, dan status. Admin dapat mencari/filter barang, menambah data, serta membuka detail untuk menjalankan tindakan sesuai tahap barang.
+
+![Kelola Barang](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Kelola%20Barang%20Admin%20Unit.png)
+
+
+### Gambar 15. Pemasaran Admin Unit
+
+Menggabungkan barang yang dipasarkan melalui Harga Tetap dan Lelang Tertutup. Ringkasan serta daftar sesi memudahkan admin membaca mode, harga, status, dan progres transaksi tiap barang.
+
+![Pemasaran Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Pemasaran%20Admin%20Unit.png)
+
+
+### Gambar 16. Riwayat Barang
+
+Mencatat perjalanan barang dari pencatatan awal sampai perubahan operasional berikutnya. Riwayat membantu menelusuri perpanjangan, penebusan, pemasaran, pembayaran, dan penyelesaian yang terkait.
+
+![Riwayat Barang](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Riwayat%20Barang.png)
+
+
+### Gambar 17. Pelanggaran pada Admin Unit
+
+Daftar pengguna bermasalah menampilkan tingkat pembatasan dan informasi pelanggaran. Admin dapat meninjau kasus yang berkaitan dengan unit serta riwayat yang relevan untuk pemantauan.
+
+![Pelanggaran pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Pelanggaran%20Pada%20Admin%20Unit.png)
+
+
+### Gambar 18. Notifikasi Admin Unit
+
+Pusat notifikasi operasional unit mengumpulkan peristiwa yang perlu diperiksa, seperti perubahan pembayaran dan transaksi. Penanda baca membantu memisahkan pemberitahuan baru dan yang sudah ditindaklanjuti.
+
+![Notifikasi Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Notifikasi%20Admin%20Unit.png)
+
+
+### Gambar 19. Profil Admin Unit
+
+Menampilkan identitas admin, unit penugasan, informasi akun, dan keamanan sesi. Pengubahan kata sandi tersedia melalui tindakan profil.
+
+![Profil Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Profil%20Admin%20Unit.png)
+
+
+<a id="antarmuka-superadmin"></a>
+## 7. Antarmuka Superadmin
+
+Superadmin menangani pengelolaan organisasi dan pengawasan lintas unit. Ringkasan nasional terhubung dengan detail unit, barang, transaksi, serta pelanggaran.
+
+
+### Gambar 20. Dashboard Superadmin
+
+Menyediakan ringkasan unit, barang, transaksi, nilai transaksi terverifikasi, grafik tren, dan perbandingan performa. Data membantu membaca kondisi operasional secara nasional pada periode terpilih.
+
+![Dashboard Superadmin](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Dashboard%20Superadmin.png)
+
+
+### Gambar 21. Manajemen Unit dan Admin Unit
+
+Menampilkan daftar unit dan akun admin beserta statusnya. Superadmin dapat menambah atau mengubah unit dan penugasan admin; pengelolaan rekening tersedia melalui detail unit.
+
+![Manajemen Unit dan Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Manajemen%20Unit%20Superadmin.png)
+
+
+### Gambar 22. Manajemen Superadmin
+
+Mengelola akun pengawas, identitas, status, dan tindakan akun yang tersedia. Halaman ini membedakan pengelolaan sesama Superadmin dari pengelolaan Admin Unit.
+
+![Manajemen Superadmin](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Manajemen%20Superadmin.png)
+
+
+### Gambar 23. Monitoring Unit
+
+Menampilkan grafik perbandingan dan tabel performa unit. Detail monitoring digunakan untuk menelusuri barang serta tahap transaksi, termasuk pembayaran lunas yang masih menunggu penyelesaian buyer.
+
+![Monitoring Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Monitoring%20Unit%20Superadmin.png)
+
+
+### Gambar 24. Pelanggaran lintas unit
+
+Mengumpulkan informasi pelanggaran pengguna dari berbagai unit, level pembatasan, dan statusnya. Detail pengguna mendukung penelusuran kejadian lintas unit dan riwayat eskalasi.
+
+![Pelanggaran lintas unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Pelanggaran%20Superadmin.png)
+
+
+### Gambar 25. Notifikasi Superadmin
+
+Pusat notifikasi nasional menyampaikan kejadian operasional lintas unit. Penyaringan belum dibaca membantu pengawas meninjau pembaruan yang belum diperiksa.
+
+![Notifikasi Superadmin](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Notifikasi%20Superadmin.png)
+
+
+### Gambar 26. Profil Superadmin
+
+Memuat informasi pribadi, peran, dan keamanan akun pengawas. Tindakan perubahan kata sandi tersedia pada halaman profil.
+
+![Profil Superadmin](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Profil%20Superadmin.png)
+
+
+<a id="proses-harga-tetap"></a>
+## 8. Proses bisnis Harga Tetap — implementasi terbaru
+
+Harga Tetap menjual barang pada nominal yang ditentukan Admin Unit. Buyer membuat reservasi dan membayar melalui Midtrans Snap. Pembayaran yang sah dilanjutkan dengan serah-terima dan penyelesaian transaksi.
+
+1. Admin memilih Harga Tetap dan menerbitkan pemasaran.
+2. Buyer membuka detail dan memulai pembelian.
+3. Sistem membuat reservasi 15 menit; buyer memilih metode pembayaran.
+4. Server menyinkronkan hasil Midtrans menjadi menunggu, lunas, atau gagal.
+5. Setelah lunas, Admin Unit mengunggah bukti serah-terima.
+6. Buyer mengonfirmasi selesai, atau cron menyelesaikan setelah tenggang yang berlaku.
+
+Reservasi barang mencegah pembelian bersamaan oleh buyer lain. Pembatasan invoice aktif juga mencegah buyer membuka pembayaran Harga Tetap lain selama tagihan sebelumnya masih aktif.
+
+
+### Gambar 27. Memilih mode Harga Tetap
+
+Admin Unit menetapkan mode Harga Tetap dan nominal penjualan melalui dialog pemasaran barang. Penerbitan sesi membuat penawaran tersedia bagi buyer sesuai status dan ketentuan barang.
+
+![Memilih mode Harga Tetap](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pemilihan%20Mode%20Penjualan%20Harga%20Tetap%20oleh%20Admin%20Unit.png)
+
+
+### Gambar 28. Detail pemasaran Harga Tetap pada Admin Unit
+
+Menampilkan harga, identitas barang, progres penjualan, dan informasi aktivitas pemasaran. Halaman ini menjadi tempat admin memantau perubahan pembayaran sampai serah-terima.
+
+![Detail pemasaran Harga Tetap pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Detail%20Pemasaran%20Harga%20Tetap%20pada%20Admin%20Unit.png)
+
+
+### Gambar 29. Detail Harga Tetap pada buyer
+
+Buyer membaca media, spesifikasi, harga, informasi unit, dan tombol pembelian. Harga yang ditampilkan menjadi dasar tagihan dari data server saat checkout.
+
+![Detail Harga Tetap pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Detail%20Barang%20Harga%20Tetap%20pada%20Buyer.png)
+
+
+### Gambar 30. Barang Harga Tetap tidak tersedia
+
+Detail barang menampilkan keadaan tidak tersedia ketika barang tidak dapat diklaim untuk pembelian baru. Buyer memperoleh alasan status sehingga tidak melanjutkan checkout pada barang yang sedang terkunci atau sudah tidak tersedia.
+
+![Barang Harga Tetap tidak tersedia](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Detail%20Barang%20Harga%20Tetap%20dengan%20Status%20Tidak%20Tersedia%20pada%20Buyer.png)
+
+
+### Gambar 31. Pembelian dibatasi karena tagihan masih aktif
+
+Buyer yang memiliki pembayaran Harga Tetap aktif menerima informasi pembatasan pada barang lain. Buyer perlu menindaklanjuti tagihan sebelumnya atau menunggu berakhirnya reservasi sebelum membuka pembelian baru.
+
+![Pembelian dibatasi karena tagihan masih aktif](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pembatasan%20Pembelian%20Harga%20Tetap%20saat%20Pembayaran%20Masih%20Aktif%20pada%20Buyer.png)
+
+
+### Gambar 32. Memilih metode pembayaran
+
+Setelah tagihan dibuat, detail pembayaran menyediakan pilihan kanal melalui Midtrans. Buyer memeriksa nominal dan instruksi sebelum memilih cara bayar yang tersedia pada gateway.
+
+![Memilih metode pembayaran](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pilihan%20Metode%20Pembayaran%20Harga%20Tetap%20pada%20Buyer.png)
+
+
+### Gambar 33. Instruksi metode pembayaran terpilih
+
+Layar pembayaran menampilkan instruksi untuk kanal yang dipilih beserta progres dan batas waktunya. Tagihan tetap menunggu sampai server mendapatkan hasil pembayaran yang sah.
+
+![Instruksi metode pembayaran terpilih](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Detail%20Pembayaran%20Harga%20Tetap%20dengan%20Metode%20Terpilih%20pada%20Buyer.png)
+
+
+### Gambar 34. Pembayaran Harga Tetap berhasil pada buyer
+
+Status pembayaran berubah menjadi berhasil setelah sinkronisasi server. Tahap berikutnya menunjukkan kebutuhan serah-terima; buyer dapat membaca ringkasan transaksi tanpa mengulangi pembayaran.
+
+![Pembayaran Harga Tetap berhasil pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pembayaran%20Harga%20Tetap%20Berhasil%20pada%20Buyer.png)
+
+
+### Gambar 35. Pembayaran Harga Tetap berhasil pada Admin Unit
+
+Admin melihat pembayaran sudah lunas dan dapat melanjutkan pekerjaan serah-terima. Transaksi Midtrans tidak membutuhkan unggah atau verifikasi bukti transfer manual oleh Admin Unit.
+
+![Pembayaran Harga Tetap berhasil pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pembayaran%20Harga%20Tetap%20Berhasil%20pada%20Admin%20Unit.png)
+
+
+### Gambar 36. Pembayaran Harga Tetap gagal pada buyer
+
+Buyer memperoleh status gagal pada detail pembayaran. Informasi ini membedakan kegagalan pembayaran dari transaksi yang sudah lunas atau masih menunggu gateway.
+
+![Pembayaran Harga Tetap gagal pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pembayaran%20Harga%20Tetap%20Gagal%20pada%20Buyer.png)
+
+
+### Gambar 37. Pembayaran Harga Tetap gagal pada Admin Unit
+
+Admin dapat memantau kegagalan pembayaran dan status pemasaran barang. Pelepasan reservasi serta ketersediaan kembali mengikuti proses sinkronisasi atau pemasaran ulang sistem.
+
+![Pembayaran Harga Tetap gagal pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Pembayaran%20Harga%20Tetap%20Gagal%20pada%20Admin%20Unit.png)
+
+
+### Gambar 38. Menunggu penyelesaian buyer pada Admin Unit
+
+Bukti serah-terima sudah terlihat, tetapi tahap penyelesaian buyer belum tuntas. Tampilan menjaga agar pembayaran lunas dan unggah bukti tidak dibaca sebagai konfirmasi selesai dari buyer.
+
+![Menunggu penyelesaian buyer pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Transaksi%20Harga%20Tetap%20Belum%20Selesai%20pada%20Admin%20Unit.png)
+
+
+### Gambar 39. Menunggu konfirmasi selesai pada buyer
+
+Buyer dapat memeriksa bukti serah-terima dan menggunakan tindakan penyelesaian setelah barang diterima. Jika belum dikonfirmasi, transaksi masih berada pada tahap menunggu penyelesaian.
+
+![Menunggu konfirmasi selesai pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Transaksi%20Harga%20Tetap%20Belum%20Selesai%20pada%20Buyer.png)
+
+
+### Gambar 40. Transaksi Harga Tetap selesai pada Admin Unit
+
+Progres transaksi sudah menampilkan penyelesaian, beserta bukti serah-terima yang terkait. Admin dapat membedakannya dari transaksi yang baru dibayar atau masih menunggu buyer.
+
+![Transaksi Harga Tetap selesai pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Transaksi%20Harga%20Tetap%20Selesai%20pada%20Admin%20Unit.png)
+
+
+### Gambar 41. Transaksi Harga Tetap selesai pada buyer
+
+Seluruh tahap pembelian, pembayaran, dan penyelesaian telah terlewati. Detail menjadi catatan akhir transaksi dan mendukung akses ke informasi atau nota yang tersedia.
+
+![Transaksi Harga Tetap selesai pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Transaksi%20Harga%20Tetap%20Selesai%20pada%20Buyer.png)
+
+
+<a id="proses-lelang"></a>
+## 9. Proses bisnis Lelang Tertutup berbasis Vickrey Auction
+
+Lelang Tertutup menerima nominal penawaran yang tidak ditampilkan kepada peserta lain selama sesi aktif. Setelah deadline, sistem menentukan pemenang berdasarkan penawaran tertinggi, sedangkan harga bayar mengikuti penawaran peringkat kedua. Jika hanya ada satu penawaran valid, harga bayar menggunakan harga dasar.
+
+| Kondisi hasil | Penentuan sistem |
+| --- | --- |
+| Beberapa penawaran valid | Penawar tertinggi menang dan membayar nilai penawaran peringkat kedua. |
+| Penawaran tertinggi sama | Penawaran yang masuk lebih awal menang; jika waktu sama, ID menjadi urutan penentu. Harga bayar mengikuti peringkat kedua yang bernilai sama. |
+| Satu penawaran valid | Penawar tersebut menang dengan harga bayar sebesar harga dasar. |
+| Tanpa penawaran | Sesi gagal tanpa pemenang dan tanpa harga akhir. |
+
+Hasil diproses melalui settlement setelah tenggat, sehingga tersedianya hasil bergantung pada proses server/cron. Pembayaran pemenang menggunakan alur bukti transfer atau bayar langsung yang ditangani Admin Unit; integrasi Midtrans Harga Tetap tidak menggantikan alur ini.
+
+### 9.1 Skenario utama dengan beberapa penawaran valid
+
+
+### Gambar 42. Memilih mode Lelang Tertutup
+
+Admin menetapkan mode lelang, harga dasar, dan durasi sebelum menerbitkan sesi. Perhitungan waktu mendukung pengaturan yang lebih rinci daripada tanggal saja.
+
+![Memilih mode Lelang Tertutup](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pemilihan%20Mode%20Penjualan%20Lelang%20Tertutup%20oleh%20Admin%20Unit.png)
+
+
+### Gambar 43. Sesi lelang aktif pada Admin Unit
+
+Admin memantau identitas barang, harga dasar, countdown, dan aktivitas sesi. Nominal penawaran peserta tidak dibuka melalui tampilan operasional sebelum batas waktu sesi berakhir.
+
+![Sesi lelang aktif pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Sesi%20Lelang%20Tertutup%20Aktif%20pada%20Admin%20Unit.png)
+
+
+### Gambar 44. Detail barang lelang pada buyer
+
+Buyer membaca harga dasar, spesifikasi, unit, dan sisa waktu sesi sebelum menawar. Tombol penawaran membawa buyer ke formulir setelah pemeriksaan sesi dan pembatasan akun.
+
+![Detail barang lelang pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Detail%20Barang%20Lelang%20Tertutup%20pada%20Buyer.png)
+
+
+### Gambar 45. Mengajukan penawaran
+
+Form penawaran memuat nominal serta ketentuan lelang yang harus dipahami buyer. Penawaran dikirim untuk sesi aktif dan baru dibandingkan dalam penentuan hasil setelah deadline.
+
+![Mengajukan penawaran](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pengajuan%20Penawaran%20Lelang%20Tertutup.jpeg)
+
+
+### Gambar 46. Pembatasan penawaran pada sesi lain
+
+Buyer yang masih mengikuti Lelang Tertutup aktif diberi informasi pembatasan ketika membuka sesi lain. Aturan ini membantu menjaga satu partisipasi lelang aktif sesuai pemeriksaan sistem.
+
+![Pembatasan penawaran pada sesi lain](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pembatasan%20Penawaran%20Selama%20Mengikuti%20Lelang%20Tertutup%20Aktif%20.png)
+
+
+### Gambar 47. Hasil lelang pada Admin Unit
+
+Setelah settlement, admin dapat membaca hasil, peringkat penawaran, pemenang, dan harga bayar. Data hasil menjadi dasar tindak lanjut pembayaran pemenang.
+
+![Hasil lelang pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Hasil%20Lelang%20Tertutup%20pada%20Admin%20Unit.png)
+
+
+### Gambar 48. Hasil lelang pada pemenang
+
+Buyer pemenang menerima pemberitahuan kemenangan, harga yang harus dibayar, dan batas waktu pembayaran. Nilai tagihan dapat berbeda dari nominal penawaran pemenang karena aturan Vickrey.
+
+![Hasil lelang pada pemenang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Hasil%20Lelang%20Tertutup%20pada%20Peserta%20Pemenang%20.png)
+
+
+### Gambar 49. Hasil lelang pada peserta yang tidak menang
+
+Peserta memperoleh informasi bahwa penawarannya tidak memenangkan sesi. Halaman ini membedakan hasil partisipasi dari tagihan pembayaran yang hanya menjadi kewajiban pemenang.
+
+![Hasil lelang pada peserta yang tidak menang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Hasil%20Lelang%20Tertutup%20pada%20Bukan%20Peserta%20Pemenang%20.png)
+
+
+### Gambar 50. Pembayaran pemenang lelang
+
+Detail pembayaran menjelaskan nominal, rekening/instruksi, dan tindakan pengiriman bukti. Pemenang wajib menindaklanjuti sebelum deadline pembayaran untuk menghindari pelanggaran gagal bayar.
+
+![Pembayaran pemenang lelang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pembayaran%20Pemenang%20Lelang%20Tertutup.png)
+
+
+### Gambar 51. Konfirmasi pembayaran langsung oleh Admin Unit
+
+Dialog ini digunakan saat pemenang membayar langsung kepada unit. Admin memeriksa nominal dan rincian transaksi sebelum mencatat pembayaran; jalur ini berbeda dari pemeriksaan unggahan bukti transfer.
+
+![Konfirmasi pembayaran langsung oleh Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Konfirmasi%20Pembayaran%20Pemenang%20oleh%20Admin%20Unit.png)
+
+
+### Gambar 52. Pembayaran lelang terverifikasi pada Admin Unit
+
+Progres menunjukkan pembayaran telah disahkan, sementara bukti serah-terima masih menjadi pekerjaan berikutnya. Admin memantau metode serta riwayat pembayaran dari detail pemasaran/transaksi.
+
+![Pembayaran lelang terverifikasi pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pembayaran%20Lelang%20Tertutup%20Terverifikasi%20pada%20Admin%20Unit.png)
+
+
+### Gambar 53. Pembayaran lelang terverifikasi pada pemenang
+
+Pemenang melihat pembayaran sah dan tahap menunggu serah-terima. Status ini belum menyatakan bahwa penerimaan barang telah dikonfirmasi selesai oleh buyer.
+
+![Pembayaran lelang terverifikasi pada pemenang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Pembayaran%20Lelang%20Tertutup%20Terverifikasi%20pada%20Pemenang.png)
+
+
+### Gambar 54. Menunggu penyelesaian lelang oleh pemenang
+
+Bukti serah-terima sudah diunggah dan ditampilkan kepada pemenang. Buyer memeriksa penerimaan barang lalu menggunakan konfirmasi selesai; tenggang penyelesaian otomatis berlaku jika tidak ada konfirmasi.
+
+![Menunggu penyelesaian lelang oleh pemenang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Menunggu%20Konfirmasi%20Penyelesaian%20Transaksi%20Lelang%20Tertutup%20pada%20Pemenang.png)
+
+
+### Gambar 55. Transaksi lelang selesai pada Admin Unit
+
+Admin melihat rangkaian hasil lelang, pembayaran, bukti serah-terima, dan penyelesaian yang telah tuntas. Riwayat membantu menelusuri langkah yang menghasilkan status akhir.
+
+![Transaksi lelang selesai pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Transaksi%20Lelang%20Tertutup%20Selesai%20pada%20Admin%20Unit.png)
+
+
+### Gambar 56. Transaksi lelang selesai pada pemenang
+
+Pemenang memperoleh tampilan akhir dengan seluruh tahap transaksi selesai. Informasi barang, pembayaran, dan bukti serah-terima tetap tersedia sebagai rekam transaksi.
+
+![Transaksi lelang selesai pada pemenang](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Skenario%20Utama%20Lelang%20dengan%20Beberapa%20Penawaran%20Valid/Gambar%20Transaksi%20Lelang%20Tertutup%20Selesai%20pada%20Pemenang.png)
+
+
+### 9.2 Variasi kondisi penentuan hasil
+
+Tiga contoh berikut melengkapi skenario utama dan menunjukkan aturan hasil pada kondisi batas.
+
+
+### Gambar 57. Penawaran tertinggi bernilai sama
+
+Contoh hasil memperlihatkan penentuan pemenang ketika dua nilai tertinggi sama. Urutan waktu penawaran menjadi pembeda, sementara harga akhir mengikuti penawaran peringkat kedua dengan nominal yang sama.
+
+![Penawaran tertinggi bernilai sama](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Variasi%20Kondisi%20Penentuan%20Hasil%20Lelang/Lelang%20dengan%20Penawaran%20Tertinggi%20yang%20Sama/Gambar%20Hasil%20Lelang%20Tertutup%20dengan%20Penawaran%20Tertinggi%20yang%20Sama.png)
+
+
+### Gambar 58. Satu penawaran valid
+
+Sesi tetap menghasilkan pemenang ketika hanya ada satu penawaran valid. Karena tidak ada peringkat kedua, harga bayar ditetapkan sebesar harga dasar sesi.
+
+![Satu penawaran valid](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Variasi%20Kondisi%20Penentuan%20Hasil%20Lelang/Lelang%20Dengan%20Satu%20Penawaran%20Valid/Gambar%20Hasil%20Lelang%20Tertutup%20dengan%20Satu%20Penawaran%20Valid.png)
+
+
+### Gambar 59. Tanpa penawaran
+
+Sesi berakhir tanpa pemenang dan ditandai gagal. Admin dapat menilai tindak lanjut pemasaran ulang; tidak ada tagihan pemenang yang dibuat dari kondisi ini.
+
+![Tanpa penawaran](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Variasi%20Kondisi%20Penentuan%20Hasil%20Lelang/Lelang%20Tanpa%20Penawaran/Gambar%20Hasil%20Lelang%20Tertutup%20Tanpa%20Penawaran.png)
+
+
+<a id="pembatasan-akun"></a>
+## 10. Gagal bayar lelang, pelanggaran, dan pembatasan akun
+
+Gagal bayar pemenang lelang ditangani melalui pencatatan pelanggaran dan pembatasan berjenjang. Riwayat lintas unit membantu sistem serta pengelola melihat kejadian terkait akun yang sama.
+
+| Level | Durasi standar | Dampak |
 | --- | --- | --- |
-| 01 | `01-beranda.png` | Halaman beranda |
-| 02 | `02-katalog.png` | Katalog publik |
-| 03 | `03-detail-barang.png` | Detail barang |
-| 04 | `04-dashboard-buyer.png` | Dashboard buyer |
-| 05 | `05-wishlist.png` | Wishlist buyer |
-| 06 | `06-transaksi-buyer.png` | Transaksi buyer |
-| 07 | `07-pusat-bantuan.png` | Pusat Bantuan |
-| 08 | `08-form-bid.png` | Form bid Lelang Tertutup |
-| 09 | `09-hasil-pemenang.png` | Halaman pemenang |
-| 10 | `10-bukan-pemenang.png` | Halaman bukan pemenang |
-| 11 | `11-detail-transaksi.png` | Detail transaksi |
-| 12 | `12-verifikasi-pembayaran.png` | Verifikasi pembayaran |
-| 13 | `13-nota-transaksi.png` | Nota transaksi |
-| 14 | `14-dashboard-admin-unit.png` | Dashboard Admin Unit |
-| 15 | `15-kelola-barang.png` | Kelola barang |
-| 16 | `16-pemasaran-admin-unit.png` | Pemasaran Admin Unit |
-| 17 | `17-riwayat-barang.png` | Riwayat barang |
-| 18 | `18-chart-admin-unit.png` | Chart Admin Unit |
-| 19 | `19-chart-superadmin.png` | Chart Superadmin |
-| 20 | `20-dashboard-superadmin.png` | Dashboard Superadmin |
-| 21 | `21-manajemen-unit.png` | Manajemen unit |
-| 22 | `22-blacklist-global.png` | Blacklist global |
-| 23 | `23-kebijakan-pelanggaran.png` | Kebijakan pelanggaran |
+| 1 | 7 hari | Mengikuti Lelang Tertutup dibatasi; Harga Tetap tetap tersedia. |
+| 2 | 30 hari | Mengikuti Lelang Tertutup dan pembelian Harga Tetap dibatasi. |
+| 3 | 365 hari | Login ditangguhkan, serta pembelian dan penawaran dibatasi. |
 
----
+Eskalasi dihitung dari kejadian yang memenuhi ketentuan dan urutan masa pembatasan; angka riwayat kejadian tidak selalu sama dengan level pembatasan. Kebijakan level 1 dan 2 tidak memblokir penyelesaian kewajiban transaksi yang sudah ada. Pada level 3, penangguhan login turut membatasi akses akun.
 
-## 🧱 Tech Stack
+Untuk demonstrasi lokal, `BLACKLIST_DURATION_UNIT=hours` mengganti satuan durasi menjadi jam dengan angka yang sama. Nilai standar `days` memakai hari.
 
-| Kategori | Teknologi |
+
+### Gambar 60. Pembatasan akun Level 1
+
+Detail lelang memperlihatkan bahwa buyer tidak dapat mengajukan penawaran selama masa pembatasan Level 1. Informasi pembatasan menjelaskan status akun sebelum buyer melanjutkan aktivitas.
+
+![Pembatasan akun Level 1](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penanganan%20Gagal%20Bayar%20Pemenang%20Lelang%20melalui%20Pelanggaran%20dan%20Pembatasan%20Akun/Gambar%20Pembatasan%20Akun%20Buyer%20Level%201.png)
+
+
+### Gambar 61. Pembatasan akun Level 2
+
+Contoh detail Harga Tetap dan Lelang Tertutup menunjukkan kedua jalur transaksi baru dibatasi. Buyer dapat membaca penyebab dan masa pembatasan melalui halaman pelanggaran.
+
+![Pembatasan akun Level 2](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penanganan%20Gagal%20Bayar%20Pemenang%20Lelang%20melalui%20Pelanggaran%20dan%20Pembatasan%20Akun/Gambar%20Pembatasan%20Akun%20Buyer%20Level%202.png)
+
+
+### Gambar 62. Penangguhan login Level 3
+
+Halaman login menampilkan penolakan masuk bagi akun yang sedang ditangguhkan. Kondisi ini merupakan tingkat pembatasan tertinggi dengan durasi standar 365 hari.
+
+![Penangguhan login Level 3](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penanganan%20Gagal%20Bayar%20Pemenang%20Lelang%20melalui%20Pelanggaran%20dan%20Pembatasan%20Akun/Gambar%20Pembatasan%20Akun%20Buyer%20Level%203.png)
+
+
+<a id="arsip-lama"></a>
+## 11. Arsip implementasi Harga Tetap lama
+
+Enam gambar dalam folder **Implementasi Lama** tetap disertakan agar seluruh dokumentasi sumber tercakup. Gambar ini merekam alur Harga Tetap dengan unggah bukti transfer dan verifikasi manual yang telah digantikan Midtrans pada implementasi terbaru. Gunakan bagian 8 sebagai acuan operasional Harga Tetap saat ini.
+
+<details>
+<summary>Buka 6 screenshot arsip Harga Tetap dengan verifikasi manual</summary>
+
+
+
+### Gambar 63. Arsip — pemilihan Harga Tetap
+
+Dialog versi lama saat Admin Unit memilih mode Harga Tetap. Gambar dipertahankan sebagai dokumentasi perkembangan antarmuka pemasaran.
+
+![Arsip — pemilihan Harga Tetap](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%20Pemilihan%20Mode%20Penjualan%20Harga%20Tetap%20oleh%20Admin%20Unit%20.png)
+
+
+### Gambar 64. Arsip — detail barang Harga Tetap
+
+Detail barang pada implementasi lama sebelum integrasi pembayaran Midtrans. Tombol pembelian mengarah pada alur pembayaran manual versi tersebut.
+
+![Arsip — detail barang Harga Tetap](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%20Detail%20Barang%20Harga%20Tetap%20pada%20Buyer%20.png)
+
+
+### Gambar 65. Arsip — detail pembayaran manual
+
+Buyer membaca rekening tujuan dan mengunggah bukti transfer. Proses ini memerlukan pemeriksaan admin dan bukan checkout Harga Tetap terbaru.
+
+![Arsip — detail pembayaran manual](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%20Detail%20Pembayaran%20Harga%20Tetap%20pada%20Buyer%20.png)
+
+
+### Gambar 66. Arsip — verifikasi atau penolakan pembayaran
+
+Dialog Admin Unit memperlihatkan pemeriksaan bukti dan pilihan verifikasi/penolakan. Tindakan manual ini tidak digunakan untuk transaksi Harga Tetap Midtrans terbaru.
+
+![Arsip — verifikasi atau penolakan pembayaran](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%20Verifikasi%20Pembayaran%20Pembelian%20Barang.jpeg)
+
+
+### Gambar 67. Arsip — bukti Harga Tetap ditolak pada Admin Unit
+
+Tampilan admin menunjukkan hasil penolakan bukti dalam proses lama. Status ini mendokumentasikan penanganan bukti transfer pada versi sebelum Midtrans.
+
+![Arsip — bukti Harga Tetap ditolak pada Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%20Transaksi%20Harga%20Tetap%20Ditolak%20pada%20Admin%20Unit%20.png)
+
+
+### Gambar 68. Arsip — bukti Harga Tetap ditolak pada buyer
+
+Buyer menerima informasi penolakan bukti pada detail pembayaran lama. Contoh ini dipisahkan dari pembayaran gagal melalui gateway pada implementasi terbaru.
+
+![Arsip — bukti Harga Tetap ditolak pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Implementasi%20Lama/Gambar%204.46%20Transaksi%20Harga%20Tetap%20Ditolak%20pada%20Buyer%20.png)
+
+
+</details>
+
+
+<a id="arsitektur"></a>
+## 12. Arsitektur, teknologi, dan struktur proyek
+
+Next.js App Router menangani halaman dan API. Komponen tampilan memanggil layanan bisnis, sementara Drizzle ORM mengakses PostgreSQL. Better Auth menyediakan sesi dan autentikasi; pemeriksaan peran dan unit diterapkan pada jalur yang memerlukan otorisasi.
+
+| Kategori | Teknologi dalam proyek |
 | --- | --- |
-| Framework | Next.js App Router |
-| UI | React, Tailwind CSS, lucide-react |
-| Bahasa | TypeScript |
-| Database | PostgreSQL |
-| ORM | Drizzle ORM |
-| Authentication | Better Auth |
-| Testing | Vitest, Testing Library |
-| PDF/Print | Browser print, jsPDF, html2canvas |
-| Deployment | Docker, Next.js standalone output |
+| Runtime | Node.js; Dockerfile menggunakan Node.js 22 Alpine |
+| Framework dan UI | Next.js 15, React 19, TypeScript 5, Tailwind CSS 3.4, lucide-react |
+| Database | PostgreSQL, Drizzle ORM, drizzle-kit |
+| Autentikasi | Better Auth dengan adapter Drizzle |
+| Pembayaran Harga Tetap | Integrasi HTTP Midtrans Snap dan notifikasi server |
+| Notifikasi perangkat | web-push, VAPID, service worker khusus push |
+| Dokumen | Browser print, jsPDF, html2canvas |
+| Pengujian | Vitest, Testing Library, jsdom |
+| Pengemasan | Docker multi-stage, Next.js standalone |
 
----
+Nomor versi rinci dan rentang dependency mengikuti [`package.json`](package.json); versi terpasang dikunci melalui [`package-lock.json`](package-lock.json). Tanggal/waktu aplikasi diformat dengan zona `Asia/Jakarta` atau **WIB**.
 
-## 🚀 Cara Menjalankan Project
+```text
+app/                         Halaman, layout, route handler, dan API
+components/                  Komponen UI dan workspace sesuai peran
+lib/auth/                    Session, role guard, dan pemeriksaan akses
+lib/services/                Logika bisnis dan integrasi data
+lib/db/schema/               Skema PostgreSQL melalui Drizzle
+lib/payments/                Kontrak dan integrasi pembayaran Midtrans
+lib/blacklist/               Kebijakan, eskalasi, dan riwayat pelanggaran
+lib/transactions/            Ketentuan finalisasi serah-terima
+public/                      Brand, aset statis, dan service worker push
+drizzle/                     Berkas migrasi database
+scripts/                     Migrasi, perbaikan data, startup, dan cron
+tests/                       Pengujian otomatis
+docs/Antarmuka Sistem/       68 screenshot antarmuka dan proses bisnis
+docs/diagrams/               Diagram sistem dan sumber diagram
+docs/superpowers/            Dokumen desain dan rencana implementasi
+docs/runbooks/               Panduan operasional khusus
+docs/uat/                    Dokumen User Acceptance Testing
+```
 
-### 1. Install dependency
+<a id="menjalankan-proyek"></a>
+## 13. Menjalankan proyek dan konfigurasi
+
+### 13.1 Persiapan lokal
+
+Siapkan Node.js 22 agar konsisten dengan Dockerfile, npm, serta PostgreSQL yang dapat diakses. Buat database kosong untuk pengembangan sebelum menerapkan skema.
 
 ```bash
-npm install
+npm ci
 ```
 
-### 2. Siapkan environment
+Salin [`.env.example`](.env.example) menjadi `.env.local`. Pada PowerShell:
 
-Gunakan `.env.example` sebagai acuan lalu isi environment lokal yang diperlukan.
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Pada shell Unix:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Environment penting:
+Isi konfigurasi berikut sesuai lingkungan. Jangan memasukkan kredensial sebenarnya ke Git.
 
-```env
-DATABASE_URL=
-BETTER_AUTH_SECRET=
-BETTER_AUTH_URL=
-NEXT_PUBLIC_APP_URL=
-CRON_SECRET=
-VAPID_SUBJECT=mailto:admin@example.com
-NEXT_PUBLIC_VAPID_PUBLIC_KEY=
-VAPID_PRIVATE_KEY=
-UPLOADS_DIR=
-BLACKLIST_DURATION_UNIT=days
-MIDTRANS_SERVER_KEY=
-MIDTRANS_IS_PRODUCTION=false
-```
+| Variabel | Kegunaan |
+| --- | --- |
+| `DATABASE_URL` | Koneksi PostgreSQL untuk database aplikasi. |
+| `BETTER_AUTH_SECRET` | Secret autentikasi; ganti contoh dengan secret acak minimal 32 karakter. |
+| `BETTER_AUTH_URL` | URL dasar autentikasi, misalnya `http://localhost:3000`. |
+| `NEXT_PUBLIC_APP_URL` | URL publik aplikasi; samakan dengan domain yang digunakan. |
+| `CRON_SECRET` | Bearer secret untuk endpoint pemrosesan otomatis. |
+| `MIDTRANS_SERVER_KEY` | Server Key Midtrans; hanya untuk lingkungan server. |
+| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | Client Key publik untuk antarmuka Snap. |
+| `MIDTRANS_IS_PRODUCTION` | `false` untuk Sandbox; sesuaikan dengan key server yang digunakan. |
+| `NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION` | Mode Snap pada browser; samakan dengan mode server. |
+| `VAPID_SUBJECT` | Identitas kontak pengirim push, misalnya `mailto:admin@example.com`. |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Public key VAPID untuk langganan browser. |
+| `VAPID_PRIVATE_KEY` | Private key VAPID di server. |
+| `UPLOADS_DIR` | Lokasi penyimpanan unggahan; kosong secara lokal memakai `public/uploads`. |
+| `BLACKLIST_DURATION_UNIT` | `days` untuk standar, `hours` untuk simulasi singkat. |
 
-Untuk Web Push tanpa PWA/offline, buat satu pasangan VAPID dengan `npx web-push generate-vapid-keys --json`, lalu simpan `subject`, `publicKey`, dan `privateKey` ke tiga variabel di atas. Terapkan migrasi sebelum deploy dengan `npm run db:migrate:web-push-notifications`; browser baru dapat menerima push setelah pengguna menekan **Aktifkan notifikasi perangkat** di pusat notifikasi.
+### 13.2 Database dan aplikasi
 
-Untuk Harga Tetap dengan Midtrans Snap Sandbox, isi `MIDTRANS_SERVER_KEY`, biarkan `MIDTRANS_IS_PRODUCTION=false`, lalu terapkan migrasi dengan `npm run db:migrate:midtrans-fixed-price`. Pada Midtrans MAP, atur Notification URL menjadi `https://<domain>/api/payments/midtrans/notification`. Server Key tidak boleh ditempatkan di browser atau Git.
-
-### 3. Sinkronkan database
+Untuk database pengembangan baru, terapkan skema lalu jalankan aplikasi:
 
 ```bash
 npm run db:push
-```
-
-### 4. Jalankan development server
-
-```bash
 npm run dev
 ```
 
-Aplikasi dapat dibuka di:
+Buka [http://localhost:3000](http://localhost:3000). Data unit, akun pengelola, barang, dan transaksi memerlukan penyiapan terpisah; `db:push` menerapkan skema dan tidak otomatis menyediakan seluruh data demonstrasi. Repository menyediakan skrip skenario khusus, tetapi skrip tersebut perlu ditinjau sesuai tujuan karena dapat mengubah data.
 
-```text
-http://localhost:3000
+Untuk database yang sudah memiliki data, tinjau migrasi di [`drizzle/`](drizzle/) dan skrip dalam [`scripts/`](scripts/) sebelum menerapkannya. Contoh perintah migrasi fitur yang tersedia:
+
+```bash
+npm run db:migrate:handover-proof
+npm run db:migrate:handover-auto-completion
+npm run db:migrate:fixed-price-claim-lock
+npm run db:migrate:fixed-price-buyer-invoice-lock
+npm run db:migrate:midtrans-fixed-price
+npm run db:migrate:web-push-notifications
 ```
 
----
+Jalankan sesuai kondisi skema tujuan; daftar ini bukan pengganti pemeriksaan urutan seluruh migrasi database lama. Cadangkan data sebelum perubahan skema atau perbaikan data pada lingkungan yang sudah digunakan.
 
-## 🧪 Testing dan Build
+### 13.3 Midtrans Snap Sandbox
 
-Menjalankan test:
+Isi Server Key dan Client Key Sandbox pada environment, dengan kedua penanda production bernilai `false`. Pada Midtrans MAP, arahkan Notification URL ke:
+
+```text
+https://<domain-aplikasi>/api/payments/midtrans/notification
+```
+
+Endpoint harus dapat dijangkau Midtrans untuk menerima pembaruan server. Pengujian dari localhost memerlukan URL publik yang sesuai untuk webhook. Gunakan transaksi Sandbox untuk demonstrasi; perubahan ke production memerlukan key dan konfigurasi domain production yang konsisten.
+
+### 13.4 Web Push
+
+Buat pasangan VAPID:
+
+```bash
+npx web-push generate-vapid-keys --json
+```
+
+Simpan `publicKey` dan `privateKey` pada variabel VAPID yang sesuai, lalu isi `VAPID_SUBJECT` secara terpisah. Setelah skema notifikasi tersedia dan aplikasi berjalan melalui konteks browser yang mendukung notifikasi, pengguna menekan **Aktifkan notifikasi perangkat** di pusat notifikasi dan menyetujui izin browser. Web Push tidak menambahkan kemampuan offline pada aplikasi.
+
+<a id="verifikasi-operasional"></a>
+## 14. Verifikasi dan pengoperasian
+
+### 14.1 Pengujian dan build
 
 ```bash
 npm test
-```
-
-Test terarah (mengabaikan worktree lokal bila ada):
-
-```bash
-npx vitest run tests/admin-marketing-form.test.tsx --exclude .worktrees/**
-```
-
-Validasi TypeScript:
-
-```bash
 npx tsc --noEmit --pretty false
-```
-
-Build production:
-
-```bash
 npm run build
-```
-
-Menjalankan production server:
-
-```bash
 npm run start
 ```
 
----
+Contoh menjalankan satu berkas test dengan mengabaikan worktree lokal:
 
-## 📁 Struktur Folder
-
-```text
-app/                         Route, page, layout, dan API handler Next.js
-components/                  Komponen UI dan halaman
-lib/                         Service layer, database, auth, util, kontrak data
-public/                      Brand asset, upload demo, dan aset statis
-scripts/                     Script migrasi dan utilitas operasional
-tests/                       Test Vitest
-docs/readme-screenshots/     Tempat screenshot untuk README
-PRD.md                       Product Requirements Document
-README.md                    Dokumentasi GitHub project
+```bash
+npx vitest run tests/admin-marketing-form.test.tsx --exclude ".worktrees/**"
 ```
 
----
+Perintah di atas merupakan panduan verifikasi, bukan pernyataan bahwa seluruh pemeriksaan telah dijalankan pada setiap pembaruan dokumentasi. Pengujian alur pembayaran nyata juga memerlukan database, konfigurasi Midtrans, dan webhook yang dapat diakses.
 
-## 🔐 Catatan Keamanan
+### 14.2 Pemrosesan otomatis / cron
 
-- Role buyer, Admin Unit, dan Superadmin dibatasi melalui session.
-- Admin Unit hanya dapat mengakses data unitnya.
-- Nominal bid Lelang Tertutup tidak ditampilkan sebelum lelang selesai.
-- Admin Unit dan Superadmin tidak mengetahui nominal bid peserta sebelum deadline.
-- Nominal serta identitas penawar disimpan sebagai data internal dan tidak dikirim melalui respons publik selama lelang aktif.
-- Akses database dibatasi untuk operator berwenang, sedangkan endpoint menerapkan otorisasi peran.
-- Perubahan status penting tercatat melalui transaksi, riwayat, notifikasi, atau log terkait.
-- Endpoint cron membutuhkan secret.
-- File upload perlu dikendalikan melalui validasi tipe dan ukuran.
-- Header respons menerapkan CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, dan `Permissions-Policy`.
+Endpoint `/api/cron/proses-lelang` menerima `GET` atau `POST` dengan header `Authorization: Bearer <CRON_SECRET>`. Proses ini menangani settlement lelang dan pemrosesan transaksi terkait, termasuk finalisasi serah-terima yang sudah melewati tenggang.
 
----
+Contoh pemanggilan lokal pada PowerShell:
 
-## ⚠️ Disclaimer
+```powershell
+$cronHeaders = @{ Authorization = "Bearer <nilai-CRON_SECRET-lokal>" }
+Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/cron/proses-lelang" -Headers $cronHeaders
+```
 
-Project ini dibuat hanya untuk kebutuhan tugas akhir dan demonstrasi akademik.
+Saat memakai `npm run dev` atau `npm run start`, siapkan pemanggilan cron sendiri. Pada container dengan startup bawaan [`Dockerfile`](Dockerfile), [`scripts/start-production.mjs`](scripts/start-production.mjs) menjalankan scheduler: percobaan pertama 10 detik setelah startup dan pengulangan setiap 5 menit. Hasil lelang atau penyelesaian otomatis dapat baru terlihat setelah siklus pemrosesan berikutnya.
 
-Ruang Agunan bukan aplikasi produksi, bukan layanan transaksi resmi, dan tidak mewakili sistem internal lembaga apa pun. Seluruh data, aset, akun, dan transaksi yang digunakan dalam project ini bersifat simulasi.
+### 14.3 Docker dan penyimpanan unggahan
 
----
+Dockerfile menggunakan build multi-stage dan output standalone. Pada Dokploy, gunakan environment domain serta database tujuan yang benar, sediakan `CRON_SECRET`, dan arahkan volume persisten ke lokasi `UPLOADS_DIR` agar media barang, bukti pembayaran, dan bukti serah-terima tetap tersedia setelah redeploy. Contoh lokasi volume: `/app/uploads`.
 
-<p align="center">
-  <strong>Ruang Agunan</strong><br />
-  Prototype Sistem Informasi Pengelolaan Aset Agunan<br />
-  Program Studi Teknik Informatika - Universitas Sam Ratulangi
-</p>
+Startup container juga menjalankan migrasi/perbaikan data serta audit yang tercantum dalam `start-production.mjs`. Tinjau script dan cadangan database sebelum memakai container terhadap database yang sudah berisi data. Pembaruan README tidak dengan sendirinya melakukan deployment atau mengubah database.
+
+### 14.4 Batas akses dan perlindungan data
+
+Sesi membedakan buyer, Admin Unit, dan Superadmin; akses operasional Admin Unit dibatasi menurut unitnya. Nilai penawaran tidak dibuka melalui respons tampilan peserta/pengelola selama lelang aktif. Endpoint cron memerlukan secret, unggahan diperiksa sesuai jenis dan ukuran yang didukung, dan pembayaran Midtrans diperiksa pada server sebelum status transaksi berubah.
+
+Konfigurasi respons menyertakan CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, dan `Permissions-Policy`. Perlindungan tersebut merupakan bagian implementasi, bukan pernyataan bahwa prototype telah melalui audit keamanan produksi menyeluruh.
+
+<a id="dokumentasi-pendukung"></a>
+## 15. Dokumentasi pendukung dan batasan
+
+| Dokumen | Isi |
+| --- | --- |
+| [Antarmuka Sistem](docs/Antarmuka%20Sistem/) | Seluruh gambar asli yang ditampilkan dalam README ini. |
+| [Diagram sistem](docs/diagrams/) | Diagram kelas, ERD, sequence diagram, dan berkas sumber yang tersedia. |
+| [Desain implementasi](docs/superpowers/specs/) | Keputusan desain tiap fitur; dokumen historis perlu dibandingkan dengan kode terbaru. |
+| [Rencana implementasi](docs/superpowers/plans/) | Rincian pekerjaan dan verifikasi fitur pada saat pengembangan. |
+| [Runbook](docs/runbooks/) | Panduan operasional khusus yang tersedia di repository. |
+| [Dokumen UAT](docs/uat/) | Kuesioner dan materi evaluasi pengguna. |
+| [Konfigurasi contoh](.env.example) | Daftar environment tanpa kredensial nyata. |
+| [Perintah proyek](package.json) | Script pengembangan, migrasi, pengujian, dan perbaikan data. |
+
+Dokumentasi galeri mencakup semua gambar sumber yang tersedia, termasuk variasi kondisi dan arsip; bukan klaim bahwa setiap modal atau keadaan aplikasi telah direkam. Tampilan dapat berubah mengikuti ukuran layar, hak akses, konfigurasi, dan data pada saat aplikasi dijalankan.
+
+Ruang Agunan dikembangkan untuk tugas akhir dan demonstrasi akademik. Penggunaan transaksi production memerlukan penyiapan operasional, kredensial, evaluasi keamanan, dan tata kelola data di luar cakupan dokumentasi prototype ini.
