@@ -766,6 +766,8 @@ Dokumentasi disusun dari dasar penelitian dan kebutuhan pengguna, dilanjutkan pe
 
 Buka panah pada setiap kelompok untuk menampilkan seluruh diagram langsung di halaman ini. Klik gambar untuk melihat ukuran aslinya; tautan PDF tetap tersedia pada artefak yang memilikinya.
 
+**Panduan pembacaan.** Penjelasan tiap diagram memuat tujuan, alur atau hubungan utama, dan hasil yang diharapkan. Pada Activity Diagram, swimlane menunjukkan pembagian tanggung jawab dan simpul keputusan menunjukkan cabang kondisi. Pada Sequence Diagram, lifeline mewakili pelaku atau komponen, pesan dibaca dari atas ke bawah, dan fragmen `alt` menunjukkan skenario alternatif. Diagram merupakan abstraksi desain; langkah yang diringkas tidak selalu berarti seluruh detail implementasi ditampilkan.
+
 ### 13.1 Kerangka Berpikir
 
 Menjelaskan urutan penelitian dari pengumpulan data, pengembangan sistem, hingga penyusunan laporan.
@@ -774,6 +776,12 @@ Menjelaskan urutan penelitian dari pengumpulan data, pengembangan sistem, hingga
 <summary>Lihat diagram Kerangka Berpikir</summary>
 
 #### Kerangka Berpikir
+
+**Tujuan.** Diagram merangkum tahapan penelitian yang mendasari pengembangan Ruang Agunan, sehingga hubungan antara pengumpulan data, pembangunan aplikasi, dan penyusunan laporan dapat ditelusuri.
+
+**Tahapan.** Penelitian dimulai dengan observasi, wawancara, dan studi literatur. Hasilnya menjadi masukan bagi pengembangan dengan metode Waterfall yang mencakup analisis kebutuhan, perancangan, implementasi, pengujian, serta produksi dan pemeliharaan. Rangkaian kegiatan kemudian didokumentasikan dalam laporan penelitian.
+
+**Keterkaitan.** Use Case menjabarkan kebutuhan aktor; Activity Diagram dan Sequence Diagram menjelaskan perilaku sistem; rancangan database mendukung implementasi; hasil pengujian menjadi bahan evaluasi. Diagram ini menyajikan urutan metodologis, bukan jadwal pelaksanaan atau bukti bahwa seluruh kegiatan pemeliharaan telah selesai.
 
 ![Kerangka Berpikir](docs/Kerangka%20Berpikir/Kerangka%20Berpikir.png)
 
@@ -788,7 +796,14 @@ Memetakan aktor dan layanan sistem sehingga cakupan kebutuhan setiap peran dapat
 <summary>Lihat diagram Use Case</summary>
 
 - [Use Case Ruang Agunan (PDF)](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.pdf)
+
 #### Use Case Ruang Agunan
+
+**Tujuan.** Diagram menetapkan batas fungsi aplikasi dan hubungan layanan dengan lima aktor: Guest, Buyer, Admin Unit, Superadmin, dan Scheduler System. Scheduler mewakili pemicu otomatis, bukan peran akun pengguna.
+
+**Pembagian kewenangan.** Guest mengakses katalog, bantuan, registrasi, dan login. Buyer mengelola wishlist, mengajukan pembelian atau penawaran, menindaklanjuti transaksi, serta membaca status akun. Admin Unit menangani barang, sesi penjualan, transaksi, dan riwayat unit. Superadmin mengelola organisasi dan akun internal serta memantau unit. Scheduler menangani proses berbasis waktu, termasuk hasil lelang dan batas pembayaran.
+
+**Pembacaan relasi.** Relasi `include` menyatakan fungsi yang menjadi bagian suatu layanan, sedangkan `extend` menunjukkan perilaku tambahan pada kondisi tertentu, misalnya menyimpan barang ke wishlist saat menelusuri katalog. Use Case menjelaskan cakupan kebutuhan; urutan pelaksanaannya dijabarkan pada Activity Diagram dan Sequence Diagram.
 
 ![Use Case Ruang Agunan](docs/Use%20Case/Use%20Case%20Ruang%20Agunan.png)
 
@@ -803,31 +818,74 @@ Menggambarkan aktivitas, pembagian tanggung jawab, keputusan, dan jalur alternat
 <summary>Lihat diagram Activity Diagram</summary>
 
 - [Activity Diagram Lengkap Ruang Agunan (PDF)](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.pdf)
+
 #### Activity Diagram Lengkap Ruang Agunan
+
+**Tujuan.** Diagram menggabungkan aktivitas utama sebagai peta navigasi perilaku aplikasi, mulai dari akses pengguna sampai pengelolaan unit, transaksi, dan pemantauan.
+
+**Alur.** Aktivitas dikelompokkan menurut pelaku dan proses, sehingga pembaca dapat mengenali perpindahan tanggung jawab antara pengguna dan sistem. Titik keputusan memperlihatkan bahwa kelanjutan proses bergantung pada validasi, status akun, keadaan barang, atau hasil transaksi.
+
+**Keterkaitan.** Diagram lengkap digunakan untuk membaca hubungan antarmodul. Detail kondisi dan hasil setiap proses dijelaskan melalui diagram khusus di bawah, sehingga alur keseluruhan tidak perlu dibaca sebagai satu rangkaian tindakan yang wajib dilakukan oleh semua peran.
 
 ![Activity Diagram Lengkap Ruang Agunan](docs/Activity%20Diagram/Activity%20Diagram%20Lengkap%20Ruang%20Agunan.png)
 
 #### Activity Diagram Login
 
+**Tujuan.** Diagram menjelaskan pemeriksaan akses sebelum pengguna memasuki area sesuai perannya.
+
+**Alur dan keputusan.** Pengguna memasukkan identitas akun dan kata sandi, kemudian sistem memvalidasi data tersebut. Kredensial yang tidak valid menghasilkan pesan kesalahan. Untuk akun yang valid, sistem memeriksa status dan peran; buyer dengan penangguhan Level 3 menerima informasi pembatasan, sedangkan akun yang diizinkan diarahkan ke dashboard Buyer, Admin Unit, atau Superadmin.
+
+**Hasil.** Proses menghasilkan akses sesuai kewenangan atau penolakan yang disertai informasi relevan. Pemisahan validasi kredensial dan status akun menunjukkan bahwa data login yang benar belum tentu berarti akun sedang diizinkan masuk.
+
 ![Activity Diagram Login](docs/Activity%20Diagram/Activity%20Diagram%20Login.png)
 
 #### Activity Diagram Manajemen Unit dan Akun Admin Unit
+
+**Tujuan.** Diagram menggambarkan kegiatan Superadmin dalam menyiapkan unit operasional dan akun pengelolanya.
+
+**Alur dan keputusan.** Superadmin membuka manajemen unit, memilih penambahan atau pengelolaan, lalu mengisi atau memperbarui data unit beserta akun Admin Unit. Sistem memvalidasi masukan sebelum menyimpan perubahan. Data yang tidak valid dikembalikan sebagai pesan kesalahan agar diperbaiki; data valid dilanjutkan ke penyimpanan dan pembaruan daftar.
+
+**Hasil.** Informasi unit dan penugasan admin tersedia untuk kegiatan operasional. Validasi sebelum penyimpanan membantu menjaga konsistensi identitas unit serta keterkaitan akun dengan unit yang dikelolanya.
 
 ![Activity Diagram Manajemen Unit dan Akun Admin Unit](docs/Activity%20Diagram/Activity%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
 
 #### Activity Diagram Monitoring Unit oleh Superadmin
 
+**Tujuan.** Diagram menjelaskan peninjauan performa lintas unit oleh Superadmin tanpa menjalankan tindakan operasional atas barang.
+
+**Alur dan keputusan.** Sistem menyajikan ringkasan setelah halaman monitoring dibuka. Superadmin memilih periode atau unit untuk memperoleh perbandingan yang relevan. Jika diperlukan pemeriksaan lebih lanjut, pengguna membuka detail unit yang memuat performa, barang, dan penjualan; jika tidak, proses tetap berada pada daftar perbandingan.
+
+**Hasil.** Superadmin memperoleh informasi dari tingkat ringkasan menuju detail. Pola ini mendukung pengawasan dan penelusuran transaksi sambil mempertahankan pemisahan antara fungsi monitoring dan pengelolaan operasional Admin Unit.
+
 ![Activity Diagram Monitoring Unit oleh Superadmin](docs/Activity%20Diagram/Activity%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
 
 #### Activity Diagram Pelanggaran dan Pembatasan Akun
+
+**Tujuan.** Diagram menunjukkan penanganan pemenang lelang yang tidak memenuhi kewajiban pembayaran dalam batas 24 jam.
+
+**Alur.** Sistem mendeteksi keterlambatan, memeriksa riwayat pelanggaran, lalu menentukan pembatasan sesuai ketentuan eskalasi. Buyer menerima informasi level dan fitur yang terdampak. Setelah masa pembatasan berakhir, akses yang sebelumnya dibatasi dapat dipulihkan sesuai status akun.
+
+**Hasil dan batasan.** Riwayat kejadian menjadi dasar penelusuran, sedangkan pembatasan mengendalikan akses selama periode tertentu. Akhir masa pembatasan tidak menghapus riwayat pelanggaran. Kebijakan level dan durasinya dijelaskan pada bagian pelanggaran; kegagalan pembayaran Harga Tetap tidak disamakan dengan gagal bayar pemenang lelang.
 
 ![Activity Diagram Pelanggaran dan Pembatasan Akun](docs/Activity%20Diagram/Activity%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
 
 #### Activity Diagram Pembelian Barang Harga Tetap
 
+**Tujuan.** Diagram memisahkan tanggung jawab Buyer, Sistem, dan Admin Unit pada pembelian dengan nominal yang telah ditetapkan.
+
+**Alur dan keputusan.** Sistem memeriksa ketersediaan barang, pembatasan akun, dan pembayaran aktif sebelum pembelian dilanjutkan. Buyer yang memenuhi syarat memperoleh transaksi, memilih metode, dan membayar melalui payment gateway dalam batas 15 menit. Pembayaran gagal atau melewati tenggat mengakhiri proses pembelian dan memungkinkan barang tersedia kembali; pembayaran berhasil dilanjutkan ke serah-terima.
+
+**Hasil.** Admin Unit mengunggah dokumentasi serah-terima, kemudian buyer mengonfirmasi penerimaan agar transaksi selesai. Pembayaran berhasil dan penyelesaian transaksi merupakan tahap yang berbeda. Diagram menekankan alur konfirmasi buyer; ketentuan penyelesaian otomatis aplikasi dijelaskan pada bagian proses transaksi.
+
 ![Activity Diagram Pembelian Barang Harga Tetap](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
 
 #### Activity Diagram Pembelian Barang Lelang Tertutup
+
+**Tujuan.** Diagram menjelaskan proses penawaran hingga penyelesaian pembelian pada sesi Lelang Tertutup.
+
+**Alur dan keputusan.** Buyer membaca informasi barang dan aturan sebelum mengajukan nominal penawaran. Sistem memeriksa kelayakan penawaran dan memproses hasil setelah sesi berakhir. Ketersediaan penawaran valid menentukan apakah sesi memiliki pemenang; hasil kemudian menjadi dasar kewajiban pembayaran.
+
+**Hasil.** Pemenang menindaklanjuti pembayaran, Admin Unit mengonfirmasi pembayaran yang sah dan mendokumentasikan serah-terima, lalu buyer mengonfirmasi penyelesaian. Cabang gagal bayar mengarah pada pencatatan pelanggaran. Perhitungan harga bayar dan variasi hasil Vickrey dijelaskan lebih rinci pada bagian proses lelang.
 
 ![Activity Diagram Pembelian Barang Lelang Tertutup](docs/Activity%20Diagram/Activity%20Diagram%20Pembelian%20Barang%20Lelang%20Tertutup.png)
 
@@ -843,33 +901,81 @@ Menjelaskan urutan interaksi aktor, antarmuka, layanan, dan penyimpanan data unt
 
 #### Sequence Diagram Kelola Unit dan Akun Admin Unit
 
+**Tujuan.** Diagram memusatkan perhatian pada pertukaran data saat Superadmin menggunakan formulir penambahan atau pengelolaan unit dan akun admin.
+
+**Urutan interaksi.** Frontend meminta daftar melalui backend, lalu backend mengambil data dari database. Setelah Superadmin mengirim perubahan, backend memeriksa identitas unit dan data akun. Cabang alternatif membedakan masukan yang ditolak karena tidak valid atau telah digunakan dengan masukan yang dapat disimpan.
+
+**Hasil.** Frontend menampilkan kesalahan untuk diperbaiki atau daftar terbaru setelah penyimpanan. Diagram ini melengkapi diagram manajemen di bawah dengan penekanan pada proses formulir dan validasi, bukan menggambarkan modul aplikasi yang terpisah.
+
 ![Sequence Diagram Kelola Unit dan Akun Admin Unit](docs/Sequence%20Diagram/Sequence%20Diagram%20Kelola%20Unit%20dan%20Akun%20Admin%20Unit.png)
 
 #### Sequence Diagram Login
+
+**Tujuan.** Diagram memperlihatkan urutan autentikasi antara Pengguna, Frontend, Backend, dan Database.
+
+**Urutan interaksi.** Frontend mengirim data login kepada backend. Backend memeriksa kredensial, status, serta peran berdasarkan data tersimpan. Fragmen alternatif membedakan kredensial tidak valid, buyer yang sedang ditangguhkan, dan akun yang dapat masuk. Pada alur berhasil, sesi dibuat sebelum hasil autentikasi dikembalikan.
+
+**Hasil.** Frontend menampilkan pesan penolakan atau dashboard sesuai peran. Diagram menegaskan bahwa antarmuka menyajikan hasil pemeriksaan; keputusan akses berada pada proses autentikasi server.
 
 ![Sequence Diagram Login](docs/Sequence%20Diagram/Sequence%20Diagram%20Login.png)
 
 #### Sequence Diagram Manajemen Unit dan Akun Admin Unit
 
+**Tujuan.** Diagram menyajikan rangkaian layanan manajemen unit, rekening, dan akun Admin Unit dari pembacaan data sampai pembaruan.
+
+**Urutan interaksi.** Backend mengambil data organisasi untuk ditampilkan kepada Superadmin. Setelah formulir diisi, data dikirim kembali untuk divalidasi, termasuk identitas unit tujuan dan informasi akun. Cabang validasi mencegah penyimpanan data yang tidak memenuhi ketentuan; pada jalur berhasil, perubahan tersimpan dan hasilnya dikirim ke frontend.
+
+**Hasil.** Daftar yang ditampilkan mencerminkan hasil penyimpanan. Pemisahan proses baca, validasi, dan tulis membantu pembaca menelusuri tanggung jawab tiap lapisan serta lokasi penanganan kegagalan.
+
 ![Sequence Diagram Manajemen Unit dan Akun Admin Unit](docs/Sequence%20Diagram/Sequence%20Diagram%20Manajemen%20Unit%20dan%20Akun%20Admin%20Unit.png)
 
 #### Sequence Diagram Monitoring Unit oleh Superadmin
+
+**Tujuan.** Diagram menjelaskan pengambilan dan penyajian data monitoring secara bertahap.
+
+**Urutan interaksi.** Frontend meminta ringkasan lintas unit, backend mengambil agregat operasional, lalu hasilnya ditampilkan kepada Superadmin. Perubahan filter periode atau unit memicu permintaan data perbandingan. Fragmen alternatif menunjukkan pengambilan detail hanya ketika Superadmin memilih unit tertentu.
+
+**Hasil.** Ringkasan dan detail disajikan sesuai konteks peninjauan. Skenario bersifat baca-saja: interaksi monitoring tidak dimaksudkan untuk memperbarui barang atau menyelesaikan transaksi operasional unit.
 
 ![Sequence Diagram Monitoring Unit oleh Superadmin](docs/Sequence%20Diagram/Sequence%20Diagram%20Monitoring%20Unit%20oleh%20Superadmin.png)
 
 #### Sequence Diagram Pelanggaran dan Pembatasan Akun
 
+**Tujuan.** Diagram menjabarkan koordinasi pemrosesan otomatis, backend, penyimpanan, dan antarmuka saat kewajiban pembayaran lelang tidak dipenuhi.
+
+**Urutan interaksi.** Pemrosesan waktu memicu pemeriksaan transaksi yang melewati tenggat. Sistem mencatat gagal bayar dan pelanggaran, membaca riwayat, lalu menerapkan level serta durasi pembatasan. Cabang level membedakan pembatasan lelang, pembatasan pembelian baru, dan penangguhan login.
+
+**Hasil.** Buyer menerima status pembatasan sesuai kondisinya. Pemeriksaan masa berlaku memungkinkan pemulihan akses setelah pembatasan berakhir, sementara riwayat tetap tersedia untuk audit. Diagram menggambarkan koordinasi fungsi secara konseptual tanpa memaparkan konfigurasi pengoperasiannya.
+
 ![Sequence Diagram Pelanggaran dan Pembatasan Akun](docs/Sequence%20Diagram/Sequence%20Diagram%20Pelanggaran%20dan%20Pembatasan%20Akun.png)
 
 #### Sequence Diagram Pembelian Barang Harga Tetap
+
+**Tujuan.** Diagram memperlihatkan koordinasi Buyer, Frontend, Backend, Scheduler System, Database, dan Admin Unit dalam siklus pembelian Harga Tetap.
+
+**Urutan interaksi.** Backend memeriksa ketersediaan, pembatasan akun, dan pembayaran aktif sebelum menyimpan transaksi serta reservasi. Pilihan metode pembayaran diteruskan untuk memperoleh instruksi. Fragmen alternatif memisahkan pembayaran gagal, batas waktu berakhir, dan pembayaran berhasil; dua kondisi pertama melepaskan reservasi sesuai pemrosesan status.
+
+**Hasil.** Setelah pembayaran sah, Admin Unit mengirim bukti serah-terima dan buyer mengonfirmasi selesai. Scheduler pada diagram mewakili penanganan kondisi berbasis waktu. Integrasi gateway diringkas sebagai bagian proses pembayaran; keputusan status sah tetap mengikuti pemeriksaan server, bukan konfirmasi tampilan browser semata.
 
 ![Sequence Diagram Pembelian Barang Harga Tetap](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Barang%20Harga%20Tetap.png)
 
 #### Sequence Diagram Pembelian Lelang Tertutup
 
+**Tujuan.** Diagram menelusuri pertukaran pesan dari pengajuan bid sampai pembayaran dan penyelesaian transaksi pemenang.
+
+**Urutan interaksi.** Backend memvalidasi nominal terhadap harga dasar dan menyimpan penawaran valid tanpa membukanya pada tampilan selama sesi aktif. Setelah sesi berakhir, pemrosesan hasil membedakan lelang tanpa penawaran valid dan lelang yang menghasilkan pemenang. Penetapan hasil Vickrey diikuti pembuatan kewajiban pembayaran dengan batas 24 jam.
+
+**Hasil dan alternatif.** Pembayaran yang disahkan Admin Unit dilanjutkan dengan bukti serah-terima serta konfirmasi selesai oleh buyer. Jika batas pembayaran terlewati, sistem mencatat gagal bayar dan pelanggaran sesuai kebijakan. Urutan tersebut memperlihatkan bahwa penawaran tersimpan, kemenangan, pembayaran, dan penyelesaian adalah peristiwa yang berbeda.
+
 ![Sequence Diagram Pembelian Lelang Tertutup](docs/Sequence%20Diagram/Sequence%20Diagram%20Pembelian%20Lelang%20Tertutup.png)
 
 #### Sequence Diagram Pengelolaan Barang
+
+**Tujuan.** Diagram menjelaskan interaksi Admin Unit dengan lapisan aplikasi saat mengelola siklus hidup barang.
+
+**Urutan interaksi.** Daftar barang dibaca melalui backend dan database. Pilihan tindakan membentuk cabang penambahan barang, perpanjangan, penebusan, atau pemasaran. Perpanjangan memperbarui jatuh tempo beserta riwayatnya; penebusan mengubah status barang; pemasaran diawali pemeriksaan status dan jatuh tempo sebelum sesi penjualan dibuat.
+
+**Hasil.** Perubahan yang diterima ditampilkan kembali sebagai data terbaru, sedangkan pemasaran yang belum memenuhi syarat ditolak. Diagram membantu menelusuri keterkaitan perubahan inventaris dengan riwayat dan pembentukan sesi penjualan.
 
 ![Sequence Diagram Pengelolaan Barang](docs/Sequence%20Diagram/Sequence%20Diagram%20Pengelolaan%20Barang.png)
 
@@ -885,29 +991,47 @@ Merangkum percabangan proses bisnis utama serta menyediakan referensi simbol yan
 
 #### Flowchart Proses Bisnis Utama
 
+**Tujuan.** Flowchart merangkum hubungan inventaris, pemilihan mekanisme penjualan, pembayaran, dan penyelesaian dalam satu model proses bisnis.
+
+**Percabangan utama.** Barang yang memenuhi syarat diteruskan ke Harga Tetap atau Lelang Tertutup. Harga Tetap memakai reservasi dan pembayaran berbatas waktu 15 menit; lelang memerlukan penawaran valid, penentuan hasil Vickrey, serta pembayaran pemenang dalam 24 jam. Cabang tanpa penawaran, pembelian tidak memenuhi syarat, dan pembayaran gagal memiliki tindak lanjut yang berbeda.
+
+**Penyatuan alur.** Kedua jalur berhasil bertemu pada serah-terima oleh Admin Unit, konfirmasi penerimaan buyer, dan pencatatan transaksi selesai. Gagal bayar lelang mengarah pada pelanggaran, sedangkan pembayaran Harga Tetap yang gagal melepaskan reservasi tanpa diperlakukan sebagai pelanggaran pemenang lelang.
+
 ![Flowchart Proses Bisnis Utama](docs/Flowchart/Flowchart%20Proses%20Bisnis%20Utama.png)
 
 #### Simbol-Simbol Flowchart (1)
+
+**Penghubung / connector.** Lingkaran menandai sambungan alur ke bagian lain pada diagram yang sama. Simbol ini digunakan ketika garis langsung terlalu panjang atau berpotongan; penanda pasangannya harus konsisten agar arah lanjutan proses tetap jelas.
 
 ![Simbol-Simbol Flowchart (1)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%281%29.png)
 
 #### Simbol-Simbol Flowchart (2)
 
+**Garis alir / flowline.** Panah menunjukkan arah perpindahan dari satu langkah ke langkah berikutnya. Pada percabangan, label seperti “Ya” dan “Tidak” menjelaskan kondisi yang menentukan jalur yang diikuti.
+
 ![Simbol-Simbol Flowchart (2)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%282%29.png)
 
 #### Simbol-Simbol Flowchart (3)
+
+**Keputusan / decision.** Belah ketupat menunjukkan pemeriksaan kondisi yang menghasilkan jalur alternatif. Pada proses utama, simbol ini digunakan untuk menilai kelayakan pemasaran, ketersediaan penawaran valid, atau keberhasilan pembayaran sebelum tenggat.
 
 ![Simbol-Simbol Flowchart (3)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%283%29.png)
 
 #### Simbol-Simbol Flowchart (4)
 
+**Masukan atau keluaran / input-output.** Jajar genjang menandai data yang dimasukkan atau informasi yang dikeluarkan. Contohnya adalah pengisian harga jual, pengajuan nominal penawaran, dan penyampaian informasi hasil kepada pengguna.
+
 ![Simbol-Simbol Flowchart (4)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%284%29.png)
 
 #### Simbol-Simbol Flowchart (5)
 
+**Proses / process.** Persegi panjang menunjukkan tindakan pengolahan atau perubahan keadaan. Pembentukan sesi pemasaran, penyimpanan transaksi, dan pencatatan pelanggaran merupakan contoh proses pada alur bisnis Ruang Agunan.
+
 ![Simbol-Simbol Flowchart (5)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%285%29.png)
 
 #### Simbol-Simbol Flowchart (6)
+
+**Awal atau akhir / terminator.** Bentuk bersudut membulat menandai titik masuk atau berakhirnya suatu alur. Satu flowchart dapat memiliki beberapa titik akhir untuk membedakan transaksi selesai, sesi tanpa pemenang, dan transaksi yang berakhir karena gagal bayar.
 
 ![Simbol-Simbol Flowchart (6)](docs/Flowchart/Simbol-Simbol%20Flowchart%20%286%29.png)
 
@@ -923,9 +1047,29 @@ Menyajikan hubungan entitas melalui ERD dan struktur penyimpanan melalui physica
 
 #### Entity Relationship Diagram (ERD)
 
+**Tujuan.** ERD menyajikan model konseptual entitas inti, atribut, relasi, dan kardinalitas yang mendukung proses bisnis. Diagram menggunakan persegi panjang untuk entitas, elips untuk atribut, serta belah ketupat untuk relasi.
+
+**Hubungan utama.** Unit mengelola barang, barang dapat memiliki beberapa sesi pemasaran dan catatan perpanjangan, sedangkan sesi pemasaran menerima penawaran. Transaksi merekam kewajiban pembayaran dan penyelesaiannya. Data pengguna, pelanggaran, dan blacklist menghubungkan aktivitas akun dengan pembatasan yang berlaku.
+
+| Kelompok entitas | Peran dalam model bisnis |
+| --- | --- |
+| Pengguna dan unit | Identitas pelaku serta lingkup organisasi pengelola. |
+| Barang dan riwayat perpanjangan | Identitas aset, status, jatuh tempo, dan perubahan masa jaminan. |
+| Pemasaran dan bid | Mekanisme penjualan, periode sesi, dan penawaran peserta lelang. |
+| Transaksi | Nominal, pembayaran, serah-terima, dan penyelesaian pembelian. |
+| Pelanggaran dan blacklist | Rekam kejadian serta status pembatasan akses akun. |
+
+**Interpretasi.** Notasi `1` dan `M` menunjukkan hubungan satu-ke-banyak pada model yang digambarkan. Satu barang tetap dapat memiliki beberapa sesi pemasaran sepanjang riwayatnya; identitas barang tidak disamakan dengan identitas sesi. ERD berfokus pada domain inti, bukan inventaris lengkap seluruh tabel pendukung aplikasi.
+
 ![Entity Relationship Diagram (ERD)](docs/Database/ERD/FIX%20ERD.png)
 
 #### Physical Database
+
+**Tujuan.** Diagram physical database menerjemahkan model domain ke struktur tabel, kolom, tipe data, dan hubungan antardata yang lebih dekat dengan implementasi penyimpanan.
+
+**Struktur.** Identitas dan referensi menghubungkan pengguna, unit, barang, sesi pemasaran, bid, transaksi, serta pelanggaran. Kolom numerik merepresentasikan nominal, kolom waktu merekam peristiwa dan tenggat, sedangkan kolom status membedakan tahap proses. Rincian pembayaran dan serah-terima pada transaksi memungkinkan pembayaran lunas ditelusuri terpisah dari penyelesaian pembelian.
+
+**Catatan konsistensi.** Label `pemesanan` pada gambar digunakan untuk kelompok data sesi penjualan; pada implementasi proyek, entitas tersebut bernama `pemasaran`. Gambar merupakan dokumentasi tabel domain yang dipilih, bukan daftar lengkap seluruh tabel atau jaminan bahwa setiap detail skema telah ditampilkan. Perbedaan ini perlu diperhatikan ketika mencocokkan diagram konseptual, rancangan fisik, dan implementasi.
 
 ![Physical Database](docs/Database/Physcial%20Database/Physical%20Database.png)
 
@@ -952,21 +1096,31 @@ Hasil merupakan rekaman pengujian pada lingkungan dan skenario tertentu, bukan j
 
 ### Akses Katalog
 
+Laporan mengevaluasi respons penelusuran katalog pada variasi beban pengguna virtual. Waktu respons dan throughput dibaca bersama jumlah sampel untuk menilai perubahan perilaku akses baca ketika beban meningkat; persentase kesalahan menunjukkan proporsi permintaan yang gagal pada skenario tersebut.
+
 ![Hasil pengujian Akses Katalog](docs/Performance%20Testing/Akses%20Katalog/Gambar%20Performance%20Test%20Akses%20Katalog.png)
 
 ### Akses Login
+
+Laporan mengevaluasi proses autentikasi pada variasi jumlah pengguna virtual. Persentase kesalahan perlu diperhatikan bersama waktu respons karena respons yang cepat tidak selalu berarti login berhasil. Kesimpulan penyebab kegagalan memerlukan rincian hasil permintaan di luar ringkasan agregat ini.
 
 ![Hasil pengujian Akses Login](docs/Performance%20Testing/Akses%20Login/Gambar%20Performance%20Test%20Akses%20Login.png)
 
 ### Akses Transaksi
 
+Laporan mengevaluasi akses informasi transaksi pada beban pengujian yang ditentukan. Nilai rata-rata merangkum kecenderungan umum, sedangkan persentil membantu menilai pengalaman permintaan yang lebih lambat. Hasilnya melengkapi pengujian fungsional terhadap hak akses dan ketepatan data transaksi.
+
 ![Hasil pengujian Akses Transaksi](docs/Performance%20Testing/Akses%20Transaksi/Gambar%20Performance%20Test%20Akses%20Transaksi.png)
 
 ### Pembelian Barang Harga Tetap
 
+Laporan mengevaluasi proses pembelian yang melibatkan pemeriksaan ketersediaan dan perubahan status transaksi. Hasil perlu ditafsirkan dengan mempertimbangkan reservasi serta pembatasan pembelian aktif: penolakan oleh aturan bisnis harus dibedakan dari kegagalan teknis melalui pemeriksaan respons pengujian.
+
 ![Hasil pengujian Pembelian Barang Harga Tetap](docs/Performance%20Testing/Pembelian%20Barang%20Harga%20Tetap/Gambar%20Performance%20Test%20Pembelian%20Barang%20Harga%20Tetap.png)
 
 ### Pengajuan Penawaran Lelang Tertutup
+
+Laporan mengevaluasi pengajuan penawaran pada variasi beban pengguna virtual. Interpretasi keberhasilan memerlukan nominal, kondisi sesi, dan kelayakan akun yang sesuai. Statistik agregat menggambarkan respons pengajuan bid, bukan membuktikan ketepatan penentuan pemenang yang diuji melalui skenario fungsional terpisah.
 
 ![Hasil pengujian Pengajuan Penawaran Lelang Tertutup](docs/Performance%20Testing/Pengajuan%20Penawaran%20Lelang%20Tertutup/Gambar%20Performance%20Test%20Pengajuan%20Penawaran%20Lelang%20Tertutup.png)
 
