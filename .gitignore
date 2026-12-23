@@ -12,6 +12,9 @@ node_modules/
 
 backup-*.sql
 
+# Local performance-test fixtures contain account credentials.
+/docs/Performance Testing/**/data-uji-*.csv
+
 .codex-admin-dev.log
 
 # Local agent configuration and generated artifacts
