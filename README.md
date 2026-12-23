@@ -513,7 +513,7 @@ Jika pembayaran Harga Tetap gagal atau kedaluwarsa, reservasi dilepas sesuai pro
 
 Setiap tampilan disajikan dengan judul halaman atau tahapan proses, fungsi layar, dan penjelasan posisinya dalam alur. Dokumentasi proses bisnis disusun dari awal sampai selesai, kemudian dilanjutkan dengan galeri antarmuka menurut peran. Buka panel untuk membaca penjelasan lengkap dan klik gambar untuk melihat ukuran aslinya.
 
-Data akun, informasi kontak, nomor identitas, rincian pembayaran, dan identitas perangkat pada tangkapan layar disamarkan untuk publikasi. Identitas pengembang pada bagian afiliasi akademik dan footer dicantumkan sebagai atribusi karya.
+Tangkapan layar ditampilkan sebagaimana dokumentasi aslinya. Identitas pengembang pada bagian afiliasi akademik dan footer dicantumkan sebagai atribusi karya.
 
 
 <a id="proses-harga-tetap"></a>
