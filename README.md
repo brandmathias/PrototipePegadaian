@@ -125,6 +125,9 @@ Setiap tampilan disajikan dengan judul halaman atau tahapan proses, fungsi layar
 
 Area publik menjadi pintu masuk untuk mengenali barang dan memahami prosedur pembelian sebelum pengguna melakukan transaksi melalui akun buyer.
 
+<details>
+<summary>Lihat antarmuka Guest / Publik dan penjelasannya</summary>
+
 
 ### Katalog publik
 
@@ -153,11 +156,15 @@ Menyediakan pencarian dan daftar pertanyaan mengenai pembayaran, penawaran, hasi
 
 ![Pusat Bantuan](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Guest%20%28Publik%29/Halaman%20Pusat%20Bantuan.png)
 
+</details>
 
 <a id="antarmuka-buyer"></a>
 ## 5. Antarmuka Buyer
 
 Buyer memperoleh ringkasan aktivitas, daftar barang yang disimpan, progres transaksi, dan informasi pembatasan melalui halaman berikut.
+
+<details>
+<summary>Lihat antarmuka Buyer dan penjelasannya</summary>
 
 
 ### Beranda buyer
@@ -215,11 +222,15 @@ Merangkum identitas, informasi kontak, keamanan akun, sesi, dan informasi pembat
 
 ![Profil buyer](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Buyer/Halaman%20Profil%20Buyer.png)
 
+</details>
 
 <a id="antarmuka-admin"></a>
 ## 6. Antarmuka Admin Unit
 
 Area operasional dibatasi pada unit milik Admin Unit yang masuk. Urutan halaman mendukung pemantauan, pencatatan barang, pemasaran, pemeriksaan riwayat, dan tindak lanjut transaksi.
+
+<details>
+<summary>Lihat antarmuka Admin Unit dan penjelasannya</summary>
 
 
 ### Dashboard Admin Unit
@@ -270,11 +281,15 @@ Menampilkan identitas admin, unit penugasan, informasi akun, dan keamanan sesi. 
 
 ![Profil Admin Unit](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Admin%20Unit/Halaman%20Profil%20Admin%20Unit.png)
 
+</details>
 
 <a id="antarmuka-superadmin"></a>
 ## 7. Antarmuka Superadmin
 
 Superadmin menangani pengelolaan organisasi dan pengawasan lintas unit. Ringkasan nasional terhubung dengan detail unit, barang, transaksi, serta pelanggaran.
+
+<details>
+<summary>Lihat antarmuka Superadmin dan penjelasannya</summary>
 
 
 ### Dashboard Superadmin
@@ -325,11 +340,15 @@ Memuat informasi pribadi, peran, dan keamanan akun pengawas. Tindakan perubahan 
 
 ![Profil Superadmin](docs/Antarmuka%20Sistem/Implementasi%20Antarmuka%20Sistem/Superadmin/Halaman%20Profil%20Superadmin.png)
 
+</details>
 
 <a id="proses-harga-tetap"></a>
 ## 8. Proses bisnis Harga Tetap — implementasi terbaru
 
 Harga Tetap menjual barang pada nominal yang ditentukan Admin Unit. Buyer membuat reservasi dan membayar melalui Midtrans Snap. Pembayaran yang sah dilanjutkan dengan serah-terima dan penyelesaian transaksi.
+
+<details>
+<summary>Lihat alur, ketentuan, dan tampilan Harga Tetap</summary>
 
 1. Admin memilih Harga Tetap dan menerbitkan pemasaran.
 2. Buyer membuka detail dan memulai pembelian.
@@ -445,11 +464,15 @@ Seluruh tahap pembelian, pembayaran, dan penyelesaian telah terlewati. Detail me
 
 ![Transaksi Harga Tetap selesai pada buyer](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penjualan%20Barang%20Melalui%20Harga%20Tetap/Gambar%20Transaksi%20Harga%20Tetap%20Selesai%20pada%20Buyer.png)
 
+</details>
 
 <a id="proses-lelang"></a>
 ## 9. Proses bisnis Lelang Tertutup berbasis Vickrey Auction
 
 Lelang Tertutup menerima nominal penawaran yang tidak ditampilkan kepada peserta lain selama sesi aktif. Setelah deadline, sistem menentukan pemenang berdasarkan penawaran tertinggi, sedangkan harga bayar mengikuti penawaran peringkat kedua. Jika hanya ada satu penawaran valid, harga bayar menggunakan harga dasar.
+
+<details>
+<summary>Lihat alur, ketentuan, dan variasi hasil Lelang Tertutup</summary>
 
 | Kondisi hasil | Penentuan sistem |
 | --- | --- |
@@ -593,11 +616,15 @@ Sesi berakhir tanpa pemenang dan ditandai gagal. Admin dapat menilai tindak lanj
 
 ![Tanpa penawaran](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Lelang%20Tertutup%20Berbasis%20Vickrey%20Auction/Variasi%20Kondisi%20Penentuan%20Hasil%20Lelang/Lelang%20Tanpa%20Penawaran/Gambar%20Hasil%20Lelang%20Tertutup%20Tanpa%20Penawaran.png)
 
+</details>
 
 <a id="pembatasan-akun"></a>
 ## 10. Gagal bayar lelang, pelanggaran, dan pembatasan akun
 
 Gagal bayar pemenang lelang ditangani melalui pencatatan pelanggaran dan pembatasan berjenjang. Riwayat lintas unit membantu sistem serta pengelola melihat kejadian terkait akun yang sama.
+
+<details>
+<summary>Lihat ketentuan, level, dan tampilan pembatasan akun</summary>
 
 | Level | Durasi standar | Dampak |
 | --- | --- | --- |
@@ -629,6 +656,7 @@ Halaman login menampilkan penolakan masuk bagi akun yang sedang ditangguhkan. Ko
 
 ![Penangguhan login Level 3](docs/Antarmuka%20Sistem/Implementasi%20Proses%20Bisnis%20Utama/Implementasi%20Penanganan%20Gagal%20Bayar%20Pemenang%20Lelang%20melalui%20Pelanggaran%20dan%20Pembatasan%20Akun/Gambar%20Pembatasan%20Akun%20Buyer%20Level%203.png)
 
+</details>
 
 <a id="arsip-lama"></a>
 ## 11. Arsip implementasi Harga Tetap lama
