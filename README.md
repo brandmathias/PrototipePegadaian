@@ -8,20 +8,17 @@
 <p align="center">Tugas akhir Program Studi Teknik Informatika — Universitas Sam Ratulangi</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 15" />
-  <img src="https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 3.4" />
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Drizzle_ORM-Data_Layer-C5F74F?style=for-the-badge&amp;logo=drizzle&amp;logoColor=111827" alt="Drizzle ORM" />
+  <img src="https://img.shields.io/badge/Next.js-15.5.15-000000?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js 15.5.15" />
+  <img src="https://img.shields.io/badge/React-19.2.5-149ECA?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React 19.2.5" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9.3" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4.19-38B2AC?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 3.4.19" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-22-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22 pada Docker" />
-  <img src="https://img.shields.io/badge/Better_Auth-Authentication-111827?style=for-the-badge" alt="Better Auth" />
-  <img src="https://img.shields.io/badge/Midtrans-Snap-00A5CF?style=for-the-badge" alt="Midtrans Snap" />
-  <img src="https://img.shields.io/badge/Web_Push-Notifications-166534?style=for-the-badge" alt="Web Push" />
-  <img src="https://img.shields.io/badge/Vitest-Testing-6E9F18?style=for-the-badge&amp;logo=vitest&amp;logoColor=white" alt="Vitest" />
-  <img src="https://img.shields.io/badge/Docker-Deployment-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Drizzle%20ORM-0.45.2-C5F74F?style=for-the-badge&amp;logo=drizzle&amp;logoColor=111827" alt="Drizzle ORM 0.45.2" />
+  <img src="https://img.shields.io/badge/Node.js-22-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22" />
+  <img src="https://img.shields.io/badge/Better%20Auth-1.6.7-111827?style=for-the-badge&amp;logo=betterauth&amp;logoColor=white" alt="Better Auth 1.6.7" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" />
 </p>
 <p align="center"><a href="#arsitektur">Lihat Tech Stack lengkap dan arsitektur proyek</a></p>
 
@@ -678,7 +675,9 @@ Next.js App Router menangani halaman dan API. Komponen tampilan memanggil layana
 
 ### 12.1 Tech Stack
 
-Teknologi berikut digunakan untuk membangun antarmuka, layanan server, penyimpanan data, pembayaran, dan notifikasi. Rentang versi pada tabel mengikuti deklarasi [`package.json`](package.json), sedangkan versi dependency yang dikunci untuk instalasi berada pada [`package-lock.json`](package-lock.json).
+Badge di bagian atas menampilkan versi paket yang dikunci dalam [`package-lock.json`](package-lock.json), serta Node.js 22 sesuai Dockerfile. Versi server PostgreSQL dan Docker Engine tidak dikunci di repository, sehingga badgenya hanya menampilkan nama dan logo.
+
+Tabel berikut merangkum teknologi antarmuka, layanan server, dan penyimpanan data. Rentang versi pada tabel mengikuti deklarasi [`package.json`](package.json).
 
 | Lapisan | Teknologi / versi deklarasi | Penggunaan dalam proyek |
 | --- | --- | --- |
@@ -694,8 +693,6 @@ Teknologi berikut digunakan untuk membangun antarmuka, layanan server, penyimpan
 | ORM | Drizzle ORM `^0.45.2` | Definisi skema, query bertipe, dan akses data relasional. |
 | Driver database | pg `^8.20.0` | Koneksi PostgreSQL dari server Node.js dan skrip operasional. |
 | Autentikasi | Better Auth dan @better-auth/drizzle-adapter `^1.6.7` | Autentikasi dan sesi dengan penyimpanan melalui adapter Drizzle. |
-| Pembayaran | Midtrans Snap melalui integrasi HTTP | Checkout Harga Tetap, pemilihan metode bayar, dan sinkronisasi status pembayaran server. |
-| Notifikasi perangkat | web-push `^3.6.7`, VAPID, service worker | Langganan browser dan pengiriman Web Push setelah izin pengguna. |
 | PDF dan tangkapan elemen | jsPDF `^4.2.1`, html2canvas `^1.4.1` | Mendukung pembuatan dokumen PDF dan pengubahan elemen tampilan menjadi gambar. |
 | Pencetakan | Browser print | Mencetak halaman nota transaksi. |
 | Environment skrip | dotenv `^17.4.2` | Memuat konfigurasi environment untuk skrip yang memerlukannya. |
@@ -707,13 +704,12 @@ Teknologi berikut digunakan untuk membangun antarmuka, layanan server, penyimpan
 | Build CSS | PostCSS `^8.5.3`, Autoprefixer `^10.4.20` | Memproses CSS dan menambahkan prefix sesuai target browser. |
 | Pengelolaan skema | drizzle-kit `^0.31.7` | Menghasilkan migrasi, menyinkronkan skema, dan membuka Drizzle Studio. |
 | Eksekusi skrip TypeScript | tsx `^4.20.6` | Menjalankan skrip migrasi, perbaikan, dan skenario data. |
-| Test runner | Vitest `^3.1.3` | Menjalankan pengujian otomatis dan mode watch. |
 | Pengujian UI | @testing-library/react `^16.3.0`, @testing-library/dom `^10.4.1` | Menguji komponen melalui elemen dan perilaku antarmuka. |
 | Simulasi interaksi | @testing-library/user-event `^14.6.1` | Mensimulasikan tindakan pengguna pada pengujian UI. |
 | Assertion DOM | @testing-library/jest-dom `^6.6.3` | Menambahkan matcher untuk kondisi elemen DOM. |
 | Lingkungan DOM | jsdom `^26.1.0` | Menyediakan lingkungan DOM untuk pengujian di Node.js. |
 | Analisis kode | ESLint `^9.25.1`, eslint-config-next `^15.3.1` | Dependency analisis statis dan aturan Next.js dalam proyek. |
-| Definisi tipe | @types/node, @types/react, @types/react-dom, @types/pg, @types/web-push | Definisi TypeScript untuk runtime dan pustaka terkait. |
+| Definisi tipe | @types/node, @types/react, @types/react-dom, @types/pg | Definisi TypeScript untuk runtime dan pustaka terkait. |
 | Instalasi dependency | npm dan package-lock.json | Instalasi dependency konsisten melalui `npm ci`. |
 
 ### 12.3 Pengemasan dan operasional
